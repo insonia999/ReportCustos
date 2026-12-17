@@ -152,12 +152,35 @@ const speedTests=[
     {total:3.8,ttft:2.5,rate:85,output:100,cache:2},
   ]},
 ]
-const benchmarkSpeeds=[
-  [33,'kimi-k3-1-pro'],
-  [232,'deepseek-v4-1-flash'],
-  [99,'glm-5-4'],
-  [62,'glm-5-3-flash'],
-]
+// OpenRouter: rotas padrão, disponibilidade >= 99,9%, sem provedores provisórios.
+// Cada provedor tem o mesmo peso, mesmo quando há várias rotas elegíveis.
+const openRouterRates={
+  [K]:{
+    KT:[69],SailResearch:[32,66],InferenceNet:[55,54],Doubleword:[80,80],
+    ParticleAI:[110],DeepInfra:[57],Featherless:[51],Inferact:[122,113],
+    Nebius:[22],Modal:[58],Baseten:[70],Moonshot:[39],Azure:[140],Bedrock:[100]
+  },
+  [D]:{
+    Relace:[194],River:[152],ModelRun:[113],PearlResearch:[128],DeepInfra:[104],
+    SailResearch:[116,100],PrimeIntellect:[166],Reka:[114],ParticleAI:[155],
+    InferenceNet:[114],DigitalOcean:[138],Cohere:[66],CoreWeave:[231],
+    Inceptron:[94],Parasail:[157],Mistral:[137],GoogleVertex:[97],Baseten:[175,165],
+    Baidu:[79],Fireworks:[117],ConfidentialAI:[104],NearAI:[47],Nebius:[289],
+    Crusoe:[151],Modal:[88]
+  },
+  [G]:{Modal:[205],Crusoe:[74],Baseten:[89],Nebius:[49],Zai:[59],Inferact:[123]},
+  [F]:{
+    PearlResearch:[97],ParticleAI:[175],Crusoe:[77],Makora:[104],ModelRun:[121],
+    Mistral:[198],Modal:[126],Inceptron:[71],Friendli:[196],Parasail:[100],
+    DeepInfra:[102],Zai:[49],SailResearch:[20,41],Baseten:[72],Reka:[290]
+  }
+}
+const mean=values=>values.reduce((sum,value)=>sum+value,0)/values.length
+function providerSpeed({name}){
+  const providers=Object.values(openRouterRates[name])
+  const rate=mean(providers.map(mean))
+  return '<span title="Média de '+providers.length+' provedores com disponibilidade de pelo menos 99,9%">'+num(rate,1)+'</span>'
+}
 const waitTime=round=>round.ttft
 const averageMetric=(rounds,read)=>rounds.reduce((sum,round)=>sum+read(round),0)/rounds.length
 const averageCell=(rounds,read,format)=>format(averageMetric(rounds,read))
@@ -168,7 +191,7 @@ const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
 <div class="speed-heading">
   <span><b>OpenChamber</b> · Média de 2 testes por modelo</span>
-  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:10-03:00">17/12/2026 · 12:10 BRT</time></span>
+  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:22-03:00">17/12/2026 · 12:22 BRT</time></span>
 </div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
   speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',rounds=>{
@@ -186,7 +209,7 @@ ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+pr
   }),
   speedRow('Saída (tokens)',rounds=>averageCell(rounds,r=>r.output,flexibleNumber)),
   speedRow('Cache',rounds=>averageCell(rounds,r=>r.cache,n=>flexibleNumber(n)+'%')),
-  ['Velocidade declarada<br><small>Artificial Analysis · tok/s</small>',...benchmarkSpeeds.map(([rate,slug])=>link(rate,aa+'models/'+slug))],
+  ['Velocidade declarada<br><small>Média no OpenRouter · tok/s</small>',...speedTests.map(providerSpeed)],
 ],'hero')}
 `)
 let rows=[
