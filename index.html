@@ -137,8 +137,34 @@ const speedTests=[
 const maxTestTime=Math.max(...speedTests.map(test=>test.total))
 const speedRow=(label,read)=>[label,...speedTests.map(read)]
 const seconds=value=>num(value,1)+' s'
+const benchmarkSpeeds=[
+  [33,'kimi-k3-1-pro'],
+  [232,'deepseek-v4-1-flash'],
+  [99,'glm-5-4'],
+  [62,'glm-5-3-flash'],
+]
+const secondRun=[
+  {total:9.6,model:9.6,ttft:7.9,firstOutput:7.9,requestRate:12,input:20.9,output:111,cache:0},
+  {total:2.6,model:2.6,firstOutput:2.5,requestRate:6,input:9.3,output:16,cache:57},
+  {total:7.2,model:7.2,ttft:3.8,firstOutput:3.8,responseRate:40,requestRate:17,input:21.3,output:121,cache:0},
+  {total:3.8,model:3.8,ttft:2.5,firstOutput:2.5,responseRate:85,requestRate:26,input:20.9,output:100,cache:2},
+]
+const secondRow=(label,read)=>[label,...secondRun.map(read)]
+const optionalSeconds=value=>value==null?'—':seconds(value)
+const secondRunTable=table(['',...speedTests.map(test=>test.name)],[
+  secondRow('Tempo total',test=>seconds(test.total)),
+  secondRow('Tempo do modelo',test=>seconds(test.model)),
+  secondRow('Espera até o primeiro token (TTFT)',test=>optionalSeconds(test.ttft)),
+  secondRow('Primeira saída',test=>seconds(test.firstOutput)),
+  secondRow('Após o primeiro token',test=>optionalSeconds(test.ttft==null?null:test.total-test.ttft)),
+  secondRow('Velocidade da resposta (tok/s)',test=>test.responseRate==null?'—':'≈'+test.responseRate),
+  secondRow('Velocidade da solicitação (tok/s)',test=>'≈'+test.requestRate),
+  secondRow('Entrada (mil tokens)',test=>num(test.input,1)),
+  secondRow('Saída (tokens)',test=>test.output),
+  secondRow('Cache',test=>test.cache+'%'),
+],'hero')
 add('velocidade','Teste de velocidade',`
-<p><b>Interface de teste: OpenChamber</b><br>Uma única chamada por modelo.</p>
+<p><b>Primeira rodada no OpenChamber</b><br>Uma chamada por modelo. A segunda rodada foi feita em outro horário.</p>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
   speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',({total,ttft})=>'<strong>'+seconds(total)+'</strong><div class="track"><div class="bar" style="width:'+(100*total/maxTestTime)+'%"><div style="width:'+(100*ttft/total)+'%"></div></div></div>'),
   speedRow('Espera até o primeiro token',test=>seconds(test.ttft)),
@@ -146,12 +172,15 @@ ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+pr
   speedRow('Velocidade da resposta (tok/s)',test=>test.rate),
   speedRow('Saída (tokens)',test=>test.output),
   speedRow('Cache',test=>test.cache+'%'),
+  ['Geração no benchmark (tok/s)',...benchmarkSpeeds.map(([rate,slug])=>link(rate,aa+'models/'+slug))],
 ],'hero')}
+<p><small>A última linha mostra a velocidade de geração publicada pela Artificial Analysis, consultada em 17/12/2026. A velocidade pode variar conforme o provedor e a configuração.</small></p>
 
 <p>O ${F} terminou em <b>${seconds(speedTests[2].total-speedTests[3].total)} a menos</b> que o ${G} e gerou ${speedTests[3].output-speedTests[2].output} tokens a mais. O ${D} teve o menor tempo total.</p>
 ${detail('Detalhes do teste com '+F,'<p>O OpenChamber registrou ≈37 tok/s na solicitação completa e 5,0 s de tempo do modelo. O tempo de ferramentas foi 0,0 s, e a primeira saída apareceu após 2,9 s. A solicitação teve 21,3 mil tokens de entrada e custo registrado de US$ 0.</p>')}
-<p>Como o teste foi feito uma única vez, a velocidade pode variar em horários de pico. Na ${link('Z.ai',z)}, o pico vai das 3h às 7h de Brasília, de segunda a sexta. A ${link('Kimi','https://www.kimi.com/code/docs/en/kimi-code/error-reference')} não informa um horário fixo.</p>
-<p><b>Cache</b> reaproveita trechos já lidos e pode reduzir o custo. Só o ${D} registrou reaproveitamento neste teste.</p>
+${detail('Segunda rodada no OpenChamber',secondRunTable+'<p><small>O OpenChamber registrou 0,0 s de ferramentas e US$ 0 de custo nos quatro testes. O traço indica que a métrica não foi informada.</small></p>')}
+<p>Entre as rodadas, o ${K} passou de 4,8 s para 9,6 s e o ${F} caiu de 5,3 s para 3,8 s. O ${D} teve o menor tempo total nas duas rodadas. Na segunda, também gerou a resposta mais curta e registrou 57% de cache.</p>
+<p>A velocidade pode variar em horários de pico. Na ${link('Z.ai',z)}, o pico vai das 3h às 7h de Brasília, de segunda a sexta. A ${link('Kimi','https://www.kimi.com/code/docs/en/kimi-code/error-reference')} não informa um horário fixo.</p>
 
 `)
 let rows=[
