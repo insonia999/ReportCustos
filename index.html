@@ -203,14 +203,14 @@ ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+pr
   }),
   speedRow('Espera até o primeiro token',rounds=>averageCell(rounds,waitTime,seconds)),
   speedRow('Após o primeiro token',rounds=>averageCell(rounds,r=>r.total-waitTime(r),seconds)),
-  speedRow('Velocidade da resposta (tok/s)',rounds=>{
+  speedRow('Tokens gerados',rounds=>averageCell(rounds,r=>r.output,flexibleNumber)),
+  speedRow('Cache',rounds=>averageCell(rounds,r=>r.cache,n=>flexibleNumber(n)+'%')),
+  speedRow('Saída testada (tok/s)',rounds=>{
     const measured=rounds.filter(r=>Number.isFinite(r.rate))
     if(!measured.length) return '—'
     if(measured.length===1) return measured[0].rate+'<small>'+(rounds.indexOf(measured[0])+1)+'ª rodada</small>'
     return averageCell(measured,r=>r.rate,flexibleNumber)
   }),
-  speedRow('Saída (tokens)',rounds=>averageCell(rounds,r=>r.output,flexibleNumber)),
-  speedRow('Cache',rounds=>averageCell(rounds,r=>r.cache,n=>flexibleNumber(n)+'%')),
   ['Velocidade declarada<br><small>Média no OpenRouter · tok/s</small>',...speedTests.map(providerSpeed)],
 ],'hero')}
 `)
