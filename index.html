@@ -149,10 +149,12 @@ const speedTests=[
   {name:G,provider:'PoolNinja',rounds:[
     {total:8.6,ttft:5.4,rate:53,output:163,cache:0},
     {total:7.2,ttft:3.8,rate:40,output:121,cache:0},
+    {total:6.6,ttft:2.9,rate:45,output:132,cache:0},
   ]},
   {name:F,provider:'PoolNinja',rounds:[
     {total:5.3,ttft:2.9,rate:83,output:188,cache:0},
     {total:3.8,ttft:2.5,rate:85,output:100,cache:2},
+    {total:4.2,ttft:2.5,rate:75,output:126,cache:0},
   ]},
 ]
 // OpenRouter: rotas padrão, disponibilidade >= 99,9%, sem provedores provisórios.
@@ -193,8 +195,8 @@ const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=
 const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
 <div class="speed-heading">
-  <span><b>OpenChamber</b> · Média de 3 testes do Kimi e 2 de cada outro modelo</span>
-  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:34-03:00">17/12/2026 · 12:34 BRT</time></span>
+  <span><b>OpenChamber</b> · Média de 3 testes por modelo, exceto o DeepSeek (2)</span>
+  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:37-03:00">17/12/2026 · 12:37 BRT</time></span>
 </div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
   speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',rounds=>{
