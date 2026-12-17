@@ -290,18 +290,18 @@ ${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, c
 `)
 const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
 const currentPlans=[
-  {name:'Z.ai',count:3,price:1100,model:G,volume:cache=>zcap(zaiMax[2],cache)},
-  {name:'Kimi',count:1,price:1200,model:K,volume:kimiCapacity},
+  {name:'Z.ai',count:3,totalBRL:1100,model:G,reference:'cota Max',volume:cache=>zcap(zaiMax[2],cache)},
+  {name:'Kimi',count:1,totalBRL:1200,model:K,reference:'cota Pro estimada',volume:kimiCapacity},
 ]
 const reais=value=>'R$ '+num(value)
-const currentCost=currentPlans.reduce((total,plan)=>total+plan.count*plan.price,0)
-const currentPlanSummary=`${currentPlans[0].count} planos Z.ai a cerca de ${reais(currentPlans[0].price)} cada e ${currentPlans[1].count} plano Kimi a cerca de ${reais(currentPlans[1].price)}.`
+const currentCost=currentPlans.reduce((total,plan)=>total+plan.totalBRL,0)
+const currentPlanSummary=`${currentPlans[0].count} planos Z.ai somam cerca de ${reais(currentPlans[0].totalBRL)} e o plano Kimi custa cerca de ${reais(currentPlans[1].totalBRL)}.`
 add('custos','Uso histórico',`
 <div class="history"><h3>Utilizado pela equipe entre 12/11 e 16/12/2026</h3>
 <p>34 dias de registros</p>
 <div class="stats"><div>Requisições<strong>132.778</strong></div><div>Tokens usados<strong>23,857 bilhões</strong></div><div>Economia informada pelo cache<strong>23,025 bilhões</strong></div></div></div>
 <h3>Assinaturas atuais</h3>
-<p>${currentPlanSummary} Considerando esses valores por mês, o gasto atual é de cerca de <b>${reais(currentCost)} por mês</b>.</p>
+<p>Os ${currentPlanSummary} O gasto mensal é de aproximadamente <b>${reais(currentCost)}</b>.</p>
 `)
 const ds=cap(rates[0],0)
 add('decisao','Recomendações',`
@@ -319,7 +319,7 @@ add('decisao','Recomendações',`
 <p>O ${O} foi o mais resistente a ataques de prompt injection indireta entre 25 modelos avaliados. Para escrever código mais seguro, usar o ${O} para planejar e revisar vulnerabilidades, o Claude Sonnet 5.5 para implementar e o Claude Haiku 5.5 para tarefas simples.</p>`)
 const simulatorPlans=[
   {name:'OpenCode '+plans[0],price:fee[0],openCode:0},
-  ...currentPlans,
+  ...currentPlans.map(plan=>({...plan,price:plan.totalBRL/plan.count})),
 ]
 const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
 add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
@@ -336,9 +336,9 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
       <span>Tokens para o segundo modelo <output id="split-value"></output></span>
       <input id="model-split" type="range" min="0" max="100" step="0.5" value="10">
     </label>
-    <div class="plan-list">${simulatorPlans.map(({name,price,model},i)=>`
+    <div class="plan-list">${simulatorPlans.map(({name,price,model,reference},i)=>`
       <div class="plan-line">
-        <div><b>${name}</b><small>${model?'≈ '+reais(price):'US$ '+num(price)}/mês${model?' · '+model:''}</small></div>
+        <div><b>${name}</b><small>${model?'≈ R$ '+num(price,Number.isInteger(price)?0:2):'US$ '+num(price)}/mês${name==='Z.ai'?' em média':''}</small>${model?'<small>'+model+' · '+reference+'</small>':''}</div>
         <div class="stepper" data-plan="${i}">
           <button type="button" data-change="-1" aria-label="Remover uma assinatura ${name}">−</button>
           <output>0</output>
@@ -346,7 +346,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
         </div>
       </div>`).join('')}
     </div>
-    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Como as cotas atuais não foram informadas, a cobertura usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e uma estimativa do Kimi Pro chinês. Os custos informados para Z.ai e Kimi foram tratados como mensais por plano.')}
+    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Para estimar a cobertura, o simulador usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e uma estimativa do Kimi Pro chinês. O simulador divide o gasto total da Z.ai igualmente entre os três planos ao ajustar a quantidade.')}
   </div>
   <div class="forecast">
     <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
