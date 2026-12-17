@@ -32,6 +32,10 @@
 #scenario button:disabled{opacity:.4;cursor:default}
 .forecast{background:#053a40;color:white;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
 .forecast small{color:#c5dedf}
+#forecast-conversion{display:block;color:#daff00;font-weight:700;font-size:20px;overflow-wrap:anywhere}
+#forecast-exchange{display:block;margin-bottom:6px}
+#forecast-exchange:empty{display:none}
+#forecast-cost{overflow-wrap:anywhere}
 .forecast strong{display:block;font-size:clamp(40px,4vw,56px);margin:6px 0}
 .forecast b{color:white}
 .toggle-line{padding-bottom:16px;border-bottom:1px solid #ffffff38;cursor:pointer}
@@ -350,7 +354,11 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
   </div>
   <div class="forecast">
     <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
-    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong><small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small></div>
+    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong>
+      <span id="forecast-conversion"></span>
+      <small id="forecast-exchange"></small>
+      <small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small>
+    </div>
     <div>
       <div class="result-line">Cobertura mensal<b id="forecast-percent"></b></div>
       <div id="forecast-bar"><div></div></div>
@@ -383,6 +391,8 @@ const cacheSwitch=scenario.querySelector('#cache-switch')
 const counts=simulatorPlans.map(plan=>plan.count??0)
 const formatVolume=value=>value>=1000?bi(value):num(value,1)+' mi'
 
+let exchange={rate:5.7207,date:'2026-12-17'}
+const brlAmount=value=>'R$ '+num(value,2)
 function updateScenario(){
   const cache=cacheSwitch.checked ? 0.9 : 0
   const useSecond=secondary.value!=='' && secondary.value!==primary.value
@@ -410,13 +420,12 @@ function updateScenario(){
   })
   const percent=100*volume/t
   const cost=scenario.querySelector('#forecast-cost')
-  cost.textContent=costBRL?'≈ '+reais(costBRL):costUSD?'US$ '+num(costUSD):reais(0)
-  if(costBRL && costUSD){
-    const usd=document.createElement('small')
-    usd.style.display='block'
-    usd.textContent='+ US$ '+num(costUSD)
-    cost.append(usd)
-  }
+  const converted=Math.round(costUSD*Math.round(exchange.rate*10000)/100)/100
+  cost.textContent=costBRL?'≈ '+(costUSD?brlAmount(costBRL+converted):reais(costBRL)):costUSD?'US$ '+num(costUSD):reais(0)
+  const prefix=costBRL?'Inclui US$ '+num(costUSD)+' ≈ ':'≈ '
+  scenario.querySelector('#forecast-conversion').textContent=costUSD?prefix+brlAmount(converted):''
+  scenario.querySelector('#forecast-exchange').textContent=costUSD
+    ?'US$ 1 = R$ '+num(exchange.rate,4)+' · '+exchange.date.split('-').reverse().join('/'):''
   scenario.querySelector('#forecast-percent').textContent=num(percent,percent<1&&percent>0?2:1)+'%'
   scenario.querySelector('#forecast-bar div').style.width=Math.min(100,percent)+'%'
   scenario.querySelector('#forecast-gap').textContent=!volume?'Use + para adicionar uma assinatura.':
@@ -431,6 +440,17 @@ scenario.addEventListener('click',event=>{
   updateScenario()
 })
 updateScenario()
+// A cotação datada acima mantém a conversão disponível offline.
+fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL')
+  .then(response=>response.json())
+  .then(data=>{
+    const rate=data.rates?.BRL
+    if(data.base==='USD' && Number.isFinite(rate) && rate>0 && data.date>exchange.date){
+      exchange={rate,date:data.date}
+      updateScenario()
+    }
+  })
+  .catch(()=>{})
 function mark(){const i=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.4).length-1;document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('on',i===j))}
 onscroll=mark;mark()
 </script></html>
