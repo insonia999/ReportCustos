@@ -73,7 +73,6 @@
   .rank small,.picks thead small{display:block;margin:2px 0 0}
   .wrap .offers td{white-space:normal;min-width:145px}
   .wrap .offers td:last-child{min-width:190px}
-  #simulacao .wrap:last-of-type :is(th,td){white-space:normal}
   #scenario select{font-size:16px;min-width:0}
   .stepper button,summary{min-height:44px}
   .stepper button{width:44px;touch-action:manipulation}
@@ -113,9 +112,6 @@
   .wrap .code thead th{white-space:normal;min-width:100px}
   #planos .wrap:nth-of-type(2) :is(th,td){white-space:normal;font-size:13px;padding:8px 4px}
   #planos .wrap:nth-of-type(2) tr>*:first-child{min-width:86px}
-  #simulacao .wrap:last-of-type tr>*:first-child{min-width:74px}
-  #simulacao .wrap:last-of-type :is(th,td){padding:9px 5px;font-size:13px}
-  #simulacao .wrap:last-of-type tr>*:last-child{width:68px}
   #scenario{gap:16px}
   .controls{padding-bottom:0}
   .result-line{flex-wrap:wrap;gap:2px 8px}
@@ -270,12 +266,12 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
   </div>
 </div>
 <h3>Planos para priorizar qualidade</h3>
-${table(['Família','Planos individuais pagos (US$/mês)','Média simples'],[
-[link('Gemini','https://gemini.google/us/subscriptions/?hl=en'),'Plus 4,99 · Pro 19,99 · Ultra 5× 99,99 · Ultra 20× 199,99','81,24'],
-[link('GPT','https://chatgpt.com/pricing/'),'Go 8 · Plus 20 · Pro 100 / 200 / 500','165,60'],
-[link('Claude',claude),'Pro 20 · Max 100 · Ultra 200','106,67']
-])}
-<small>Preços de tabela nos EUA, por titular, com cobrança mensal. Cada faixa conta como um plano na média.</small>`)
+<ul>
+  <li><b>${link('Gemini','https://gemini.google/us/subscriptions/?hl=en')}</b> · Plus 4,99 · Pro 19,99 · Ultra 5× 99,99 · Ultra 20× 199,99</li>
+  <li><b>${link('GPT','https://chatgpt.com/pricing/')}</b> · Go 8 · Plus 20 · Pro 100 / 200 / 500</li>
+  <li><b>${link('Claude',claude)}</b> · Pro 20 · Max 100 · Ultra 200</li>
+</ul>
+<small>Preços individuais de tabela nos EUA, em US$ por mês.</small>`)
 document.querySelector('main').innerHTML=sections.map(([id,title,body],i)=>'<section id="'+id+'"><h'+(i?2:1)+'><i>0'+(i+1)+'</i>'+title+'</h'+(i?2:1)+'>'+body+'</section>').join('')
 document.querySelectorAll('.offers td').forEach(cell=>{
   cell.dataset.label=['','US$/mês','Modelos','Limite'][cell.cellIndex]
