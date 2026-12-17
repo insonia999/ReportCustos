@@ -1,0 +1,340 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IA para desenvolvimento · Dezembro 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Figtree:wght@400;500;600;700;800&display=swap');
+*{box-sizing:border-box}body{margin:0;background:#faf7f2;color:#1c1714;font:16px/1.45 Figtree,Arial,sans-serif;--p:#b0127f;--s:#0b6e78;--l:#e4dcd2}main{width:min(1120px,89%);margin:auto}section{padding:42px 0 60px;border-bottom:1px solid var(--l);min-height:95vh}nav{position:fixed;top:35%;left:1%;display:grid;gap:6px}nav a{padding:9px;border-radius:50%;text-decoration:none;font-weight:700;font-size:14px}nav a.on{background:var(--p);color:white}a,summary{color:var(--s);text-underline-offset:3px;text-decoration-color:#92b8b6;cursor:pointer}a:hover,summary:hover{color:var(--p)}:focus-visible{outline:3px solid var(--p)}h1,h2,h3,strong{font:800 clamp(32px,4vw,54px)/1.03 'Bricolage Grotesque',Arial;letter-spacing:-.04em;margin:0 0 16px}h3{font-size:24px;margin:28px 0 12px}i{color:var(--p);font:700 16px Figtree,Arial;letter-spacing:0;display:block;margin-bottom:10px}p{color:#5c5550;margin:10px 0}b{color:#1c1714}.wrap{border:1px solid var(--l);background:white;border-radius:20px;overflow:auto;margin:16px 0}table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}th,td{padding:11px 15px;border-bottom:1px solid #eee8e0;white-space:nowrap}thead{background:#f3eee6;color:#5c5550;font-size:14px}tr:last-child>*{border:0}tr>*:first-child{text-align:left}tbody tr:hover{background:#fcf4f9}small{font-size:13px;color:#655d56;font-weight:500}aside{border-left:4px solid var(--s);padding:12px 18px;background:#ddf3f5;border-radius:0 12px 12px 0;margin:16px 0}summary{font-weight:700;padding:9px 0}.hero td,.hero th{width:25%;padding:13px 18px}.hero thead{font-size:16px;color:#1c1714;background:white}.hero td{font-size:20px;font-weight:700}.hero strong{font-size:36px}.bar{height:9px;background:var(--s);border-radius:10px;margin-top:8px;overflow:hidden}.bar div{height:100%;background:var(--p)}em,.red{font-style:normal;color:var(--p)}.green{color:var(--s)}.rank td,.rank th{padding:7px 10px}.rank span{display:inline-block;min-width:48px;font-weight:600}.rank span+span{border-left:1px solid var(--l);padding-left:6px;margin-left:6px}.rank span:last-child{color:var(--s)}.rank span:first-child{color:var(--p)}.rank span:nth-child(2){color:var(--s)}.rank thead th:nth-child(4) span{color:#1c1714}.rank small{display:inline;margin-left:4px}.stats{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;margin:22px 0}.stats strong{display:block;font-size:36px;margin:6px 0}.choice{background:#053a40;color:white;border-radius:20px;padding:26px}.choice strong{color:#daff00;font-size:32px;display:block}.choice b{color:white}
+@media(max-width:950px){nav{display:none}main{width:94%}section{min-height:0;padding:30px 0}th,td{padding:10px}.wrap tr>*:first-child{position:sticky;left:0;background:#fffaf5;white-space:normal;min-width:126px}.hero td,.hero th{padding:10px;font-size:15px}}
+.track{background:#dedede;border-radius:10px;margin-top:8px}.bar{margin:0 0 0 auto}.hero td,.hero th{padding:10px 16px}.rank span{min-width:42px}.rank td,.rank th{padding:8px 15px}.rank tr>*+*{border-left:1px solid #e4dcd2}.legend{font-size:13px}.picks tbody tr:first-child>*{background:#ddf3f5}.picks tbody tr:last-child>*{background:#fce4f5}#custos{min-height:0}.history{background:white;border:1px solid var(--l);padding:24px;border-radius:20px}.history .stats{margin-bottom:0}.history h3{margin-top:0}@media(max-width:960px){.levels{grid-template-columns:1fr}.levels article{border-top:0;border-left:7px solid var(--tone)}.levels b{margin-bottom:0}}
+.scale{height:252px;position:relative;margin:14px 0}.axis{position:absolute;top:50%;width:100%;height:7px;border-radius:9px;background:linear-gradient(90deg,#bca076,#0b6e78,#b0127f)}.pin{position:absolute;top:50%;left:var(--x);color:#0b6e78}.pin:after{content:'';position:absolute;width:10px;height:10px;background:currentColor;border:2px solid #faf7f2;border-radius:50%;left:-7px;top:-4px}.pin:before{content:'';position:absolute;top:min(0px,calc(var(--y)*30px));height:abs(calc(var(--y)*30px));border-left:1px solid #988e86}.pin b{position:absolute;white-space:nowrap;background:#faf7f2;transform:translate(-50%,-50%);top:calc(var(--y)*30px);font-size:14px;padding:2px 5px;z-index:1}.pin:nth-child(n+9){color:var(--p)}.ends{display:flex;justify-content:space-between;position:absolute;top:calc(50% + 12px);width:100%;font-size:13px;line-height:1;background:#faf7f2;font-weight:700;color:var(--s)}.ends span{color:var(--p)}.rank small{font-size:12px;color:#736961}.rank td,.rank th{padding:7px 10px}.offers td,.offers th,.code td,.code th{font-size:14px;padding:9px}.code tbody tr:nth-child(5){background:#fce4f5}.code tbody tr:nth-child(9){background:#ddf3f5}
+@media(max-width:1050px){.scale{height:auto;border-left:5px solid var(--s);padding-left:14px}.pin,.pin b{position:relative;left:auto;top:auto;transform:none;display:block}.pin:after{top:5px;left:-24px}.pin:before,.axis,.ends{display:none}}
+.rank span{min-width:58px}.rank thead th:nth-child(4){text-align:right}.choice p{color:white}.choice h3{color:#daff00;margin:0 0 12px}.choice p:last-child{margin-bottom:0}#simulacao h2{font-size:clamp(30px,3.6vw,43px)}.picks td small{display:block}.picks th,.picks td{padding:10px}.picks thead small{font-size:12px}@media(max-width:1050px){.scale .ends{display:flex;position:static;margin-bottom:10px}.scale{display:flex;flex-direction:column}.ends{order:-1}}
+#simulacao table th,#simulacao table td{padding:10px 9px;font-size:14px}#simulacao .wrap:first-of-type th{white-space:normal}#simulacao .wrap:first-of-type td{min-width:72px}.rank thead span:first-of-type{color:var(--p)}.schedule{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:10px 0;font-size:14px}.schedule dt{font-weight:700}.schedule dd{margin:0}.choice h3{letter-spacing:-.015em}.choice ul{padding-left:22px}.choice li+li{margin-top:8px}
+#scenario{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,52px);margin:clamp(36px,4vw,52px) 0 16px;font-variant-numeric:tabular-nums}
+#scenario button,#scenario select{font:inherit;color:inherit;cursor:pointer}
+.controls,.forecast{min-width:0}
+.forecast{padding:clamp(18px,2.4vw,32px);border-radius:20px}
+.controls h3{margin:0 0 18px}
+.models{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.models label,.split-label{display:grid;gap:6px;color:#5c5550;font-size:14px;font-weight:600;min-width:0}
+.models select{width:100%;height:44px;padding:0 9px;border-radius:10px;border:1px solid #cfc7bf;background:#faf7f2}
+.split-label{margin-top:14px}
+.split-label[hidden]{display:none}
+.split-label input{width:100%;accent-color:var(--p);cursor:pointer}
+.split-label output{float:right;color:var(--p)}
+.plan-list{margin-top:16px}
+.plan-line,.toggle-line,.result-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.plan-line{padding:10px 0;border-top:1px solid var(--l)}
+.plan-line small,.toggle-line small{display:block}
+.stepper{display:flex;align-items:center;border-radius:32px;padding:3px;background:#f3eee6}
+.stepper output{min-width:38px;text-align:center;font-weight:700}
+.stepper button{border-radius:50%;background:#fff;border:0;width:34px;height:34px}
+#scenario .stepper button:last-child{background:var(--s);color:white}
+#scenario .stepper button:hover:enabled{background:var(--p);color:white}
+#scenario button:disabled{opacity:.4;cursor:default}
+.forecast{background:#053a40;color:white;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
+.forecast small{color:#c5dedf}
+.forecast strong{display:block;font-size:clamp(40px,4vw,56px);margin:6px 0}
+.forecast b{color:white}
+.toggle-line{padding-bottom:16px;border-bottom:1px solid #ffffff38;cursor:pointer}
+.toggle-line input{appearance:none;flex:none;width:48px;height:28px;margin:0;border-radius:22px;background:#789799;padding:4px;cursor:pointer}
+.toggle-line input:checked{background:#daff00}
+.toggle-line input:before{content:'';display:block;width:20px;height:20px;background:#053a40;border-radius:50%;transition:transform .15s}
+.toggle-line input:checked:before{transform:translateX(20px)}
+#forecast-bar{background:#386366;border-radius:20px;overflow:hidden;margin:13px 0 8px}
+#forecast-bar div{height:10px;background:#daff00;border-radius:20px;transition:width .22s}
+#forecast-percent{color:#daff00;font-size:36px}
+.result-line{align-items:baseline}
+.result-line b{white-space:nowrap}
+@media(max-width:880px){#scenario{grid-template-columns:1fr}.forecast{gap:12px}.models{grid-template-columns:1fr}.controls{padding-bottom:12px}}
+@media(prefers-reduced-motion:reduce){#forecast-bar div,.toggle-line input:before{transition:none}}
+@media(max-width:600px){.schedule{grid-template-columns:1fr;gap:3px}.schedule dt:empty{display:none}.schedule dt:not(:first-child):not(:empty){margin-top:8px}}
+.ends .low{color:var(--s)}
+@media(max-width:1050px){
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:56px}
+  nav{display:flex;position:sticky;z-index:5;top:0;left:auto;justify-content:space-evenly;gap:0;background:#faf7f2;border-bottom:1px solid var(--l);padding:5px 0}
+  nav a{display:grid;place-items:center;width:44px;height:44px;padding:0}
+  main{width:auto;margin-inline:clamp(16px,4vw,36px)}
+  section{min-height:0;padding:28px 0 36px}
+  .scale{border:0;padding:0 0 0 26px;margin:20px 0 26px}
+  .scale .axis{display:block;top:0;bottom:0;left:5px;height:auto;width:4px;background:linear-gradient(#bca076,#0b6e78,#b0127f)}
+  .scale .ends{display:contents}
+  .ends span{font-size:13px;font-weight:700;line-height:24px}
+  .ends .low{order:-1}
+  #scenario{scroll-margin-top:8px}
+  .pin:after{left:-26px;top:9px}
+  .pin b{font-size:15px;padding:5px 0}
+  .wrap{border-radius:14px;overscroll-behavior-x:contain;scrollbar-width:thin}
+  .wrap table{border-collapse:separate;border-spacing:0}
+  .wrap tr>*:first-child{position:sticky;left:0;z-index:1;background:#fff;white-space:normal;min-width:clamp(104px,31vw,156px);box-shadow:1px 0 var(--l)}
+  .wrap thead tr>*:first-child{background:#f3eee6}
+  .wrap .code tbody tr:is(:nth-child(5),:nth-child(9)) th{background:inherit}
+  .wrap .picks tbody tr:first-child th{background:#ddf3f5}
+  .wrap .picks tbody tr:last-child th{background:#fce4f5}
+  .rank span{min-width:40px}
+  .rank small,.picks thead small{display:block;margin:2px 0 0}
+  .wrap .offers td{white-space:normal;min-width:145px}
+  .wrap .offers td:last-child{min-width:190px}
+  #simulacao .wrap:last-of-type :is(th,td){white-space:normal}
+  #scenario select{font-size:16px;min-width:0}
+  .stepper button,summary{min-height:44px}
+  .stepper button{width:44px;touch-action:manipulation}
+  .split-label input{height:36px;margin:0}
+}
+@media(max-width:700px){
+  h1,h2,#simulacao h2{font-size:clamp(28px,8vw,35px);line-height:1.08;text-wrap:balance}
+  h3{font-size:22px;line-height:1.14}
+  i{font-size:14px;margin-bottom:6px}
+  aside,.history,.choice{padding:16px}
+  .choice ul{padding-left:18px}
+  .choice li+li{margin-top:14px}
+  .history .stats{display:grid;gap:14px;margin-top:16px}
+  .stats strong{font-size:30px;margin:3px 0}
+  .wrap th,.wrap td{font-size:14px;padding:9px 8px}
+  .wrap .hero,.hero thead,.hero tbody,.wrap .offers,.offers tbody{display:block}
+  .hero tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:10px 6px}
+  .hero tbody tr{border-top:1px solid var(--l)}
+  .wrap .hero tr>*,.wrap .offers tbody tr>*{position:static;min-width:0;width:auto;border:0;box-shadow:none;white-space:normal;padding:3px 4px}
+  .hero thead th:first-child{display:none}
+  .hero thead tr{align-items:end;background:#f3eee6}
+  .hero thead th{line-height:1.2;overflow-wrap:anywhere}
+  .hero thead small{display:block;margin-top:4px;font-size:12px}
+  .hero tbody th{grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;color:#5c5550}
+  .hero th br{display:none}
+  .hero tbody td{font-size:18px}
+  .hero strong{font-size:clamp(21px,6vw,26px)}
+  .bar{height:7px}
+  .offers thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .offers tbody tr{display:grid;padding:10px;border-bottom:1px solid var(--l)}
+  .offers tbody tr:last-child{border:0}
+  .wrap .offers tbody th{font-size:16px}
+  .offers td{text-align:left;display:grid;grid-template-columns:76px 1fr}
+  .offers td:before{content:attr(data-label);color:#655d56;font-size:13px}
+  .offers td br{display:block}
+  .offers td span{grid-column:2}
+  .wrap .code thead th{white-space:normal;min-width:100px}
+  #planos .wrap:nth-of-type(2) :is(th,td){white-space:normal;font-size:13px;padding:8px 4px}
+  #planos .wrap:nth-of-type(2) tr>*:first-child{min-width:86px}
+  #simulacao .wrap:last-of-type tr>*:first-child{min-width:74px}
+  #simulacao .wrap:last-of-type :is(th,td){padding:9px 5px;font-size:13px}
+  #simulacao .wrap:last-of-type tr>*:last-child{width:68px}
+  #scenario{gap:16px}
+  .controls{padding-bottom:0}
+  .result-line{flex-wrap:wrap;gap:2px 8px}
+  #forecast-percent{font-size:30px}
+}
+</style><nav aria-label="Seções"></nav><main></main><script>
+const D='DeepSeek V4.1 Flash 1214',K='Kimi K3.1 Pro',G='GLM-5.4',F='GLM-5.3-Flash',M='MiniMax M4',Q='Qwen4 Max',O='Claude Opus 5.5',go='https://opencode.ai/docs/console/go/',prices='https://opencode.ai/go',aa='https://artificialanalysis.ai/',hf='https://huggingface.co/',z='https://docs.z.ai/devpack/overview'
+const link=(x,u)=>'<a target="_blank" rel="noopener" href="'+u+'">'+x+'</a>',num=(x,n=0)=>x.toLocaleString('pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n}),table=(h,r,c='')=>'<div class="wrap"><table class="'+c+'"><thead><tr>'+h.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+r.map(([a,...b])=>'<tr><th scope="row">'+a+'</th>'+b.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>',detail=(a,b)=>'<details><summary>'+a+'</summary>'+b+'</details>'
+const models={
+[K]:['2.800','104',hf+'moonshotai/Kimi-K3.1-Pro'],[D]:['552 no núcleo','8 leitura · 16 geração',hf+'deepseek-ai/DeepSeek-V4.1-Flash-1214'],[G]:['≈ 750','n/d','https://z.ai/blog/glm-5.4?lang=en'],[F]:['320','18',hf+'zai-org/GLM-5.3-Flash'],[M]:['2.740','66','https://github.com/MiniMax-M4/MiniMax-M4'],[Q]:['2.400','71','https://qwen.ai/blog?id=qwen4-max'],'Tencent Hy4':['770','49',hf+'tencent/Hy4']}
+const sizes={[K]:'2,8T',[M]:'2,74T',[D]:'552B núcleo',[F]:'320B',[G]:'≈750B',[Q]:'2,4T','Tencent Hy4':'770B'}
+const testScores=[[48.8,56.2,61.6,59.6,null,73.3,67.7],[46.9,52.2,59.1,59.6,null,59,66.9,1536],[48.4,null,66.2,null,null,82.9],[44.4,null,65.2,63.6,null,70],[32.9,null,56.1,null,null,43.3],[31.2,null,37.9,37.4,null,12.9],[26.5,null,47.5,48.5,null,23.3],[25.5,47.1,68.2,67.2,null,34.3,60.8],[28.4,null,53,null,null,30.5],[28.2,null,46.5,null,null,24.8],[17.2,41,32.8,32.8,84.3,4.8,51.6,975]]
+const codeTable=cols=>table(['Modelo',...cols.map(j=>['FrontierCode-AA 2.0','FrontierCode 1.1','Terminal-Bench 4.1','Terminal-Bench 4.0','Terminal-Bench 2.1','Terminal-Bench-Science 0.1','SciCode','Code2Video-AA (Elo)'][j])],rows.map(([m],i)=>[m,...cols.map(j=>testScores[i][j]==null?'n/d':j===7?testScores[i][j]:num(testScores[i][j],1)+'%')]),'code')
+let sections=[],add=(id,title,html)=>sections.push([id,title,html])
+add('velocidade','Teste de velocidade',`
+<p><b>Harness: OpenChamber</b> · Provedores: PoolNinja e OpenCode Free.<br>Uma única chamada por modelo, sem uso de ferramentas ou skills.</p>
+${table(['',K+'<br><small>PoolNinja</small>',D+'<br><small>OpenCode Free</small>',G+'<br><small>PoolNinja</small>'],[
+['Tempo total<br><small><em>Espera</em> + <span class="green">geração</span></small>',...[ [4.8,3.5],[1.7,1.1],[8.6,5.4]].map(([t,w])=>'<strong>'+num(t,1)+' s</strong><div class="track"><div class="bar" style="width:'+t/8.6*100+'%"><div style="width:'+w/t*100+'%"></div></div></div>')],
+['Espera até o primeiro token','3,5 s','1,1 s','5,4 s'],['Após o primeiro token','1,3 s','0,6 s','3,2 s'],['Tokens por segundo','69','158','53'],['Saída (tokens)',94,84,163],['Cache','0%','3%','0%']],'hero')}
+
+<p>O ${G} escreveu quase o dobro de texto do ${D} nesta resposta. O texto de entrada foi <b>“Oi”</b>.</p>
+<p>Como o teste foi feito uma única vez, a velocidade pode variar em horários de pico. Na ${link('Z.ai',z)}, o pico vai das 3h às 7h de Brasília, de segunda a sexta. A ${link('Kimi','https://www.kimi.com/code/docs/en/kimi-code/error-reference')} não informa um horário fixo.</p>
+<p><b>Cache</b> reaproveita trechos já lidos e pode reduzir o custo. Só o ${D} registrou reaproveitamento neste teste.</p>
+
+`)
+let rows=[
+['Claude Fable 5.2',1,1433,10.99,24.9,1,65,26.54,41.9],[O,2,1361,7.91,21.4,5,59,10.04,25.6],['GPT-6.3 Astra',3,1340,4.25,11.1,2,64,6.13,12.4,null,55,6.20],['Gemini 4 Neon',4,1331,2.55,10.1,3,62,6.44,20.3],[M,21,1183,.66,11,12,47,1.74,31.2],['Tencent Hy4',24,1158,.57,17,23,35,1.03,13.9],[Q,25,1156,1.91,19,15,43,3.27,19.6],[K,26,1155,1.51,9,13,47,3.68,38.1,null,49,2.94,41.8],[D,28,1152,.15,5.9,18,41,.86,15,null,49,.43,19.4],[G,37,1105,.99,7.7,16,42,5.08,13.4],[F,56,1054,.19,9.4,34,28,.58,35.9,null,37,.54,45.6]]
+const pair=a=>a.map(v=>'<span>'+v+'</span>').join('')
+add('benchmarks','Benchmarks externos',`
+<h3>Termômetro de ${link('inteligência',aa+'leaderboards/models')}</h3>
+<div class="scale"><div class="axis"></div>${[...rows].sort((a,b)=>a[6]-b[6]).map((r,i)=>'<div class="pin" style="--x:'+(10+80*(r[6]-28)/37)+'%;--y:'+[-1,1,-3,2,-1,3,-2,1,-3,2,-1][i]+'"><b>'+r[0]+'</b></div>').join('')}<div class="ends"><span class="low">Menos inteligente</span><span>Estado da arte</span></div></div>
+${table(['Modelo',...['Ranking','Pontuação ↑','<small>Velocidade</small> Min/tarefa ↓','<small>Preço</small> US$/tarefa ↓'].map((h,i)=>h+(i===3?'<br><span aria-hidden="true" style="visibility:hidden">A</span>':'<br>'+pair(['A','B'])))],rows.map(r=>[r[0]+' <small>'+(models[r[0]]?link(sizes[r[0]],models[r[0]][2]):'n/d')+'</small>',...[1,2,4,3].map(j=>j===3?num(r[3],2):pair([0,4].map(k=>num(r[j+k],j===4?1:0)+(j===1?'º':''))))]),'rank')}
+<p class="legend">${link('<b class="red">A · Agentes</b>','https://arena.ai/leaderboard/agent')} &nbsp; ${link('<b class="green">B · Inteligência geral</b>',aa+'leaderboards/models')}</p>
+<aside>Em agentes, o ${K} marcou 3 pontos a mais, mas o ${D} custou 90% menos e terminou 3,1 minutos antes por tarefa, na mediana.<br>Em inteligência geral, o ${F} economizou US$ 0,28 por tarefa frente ao ${D}, mas marcou 13 pontos a menos. Em agentes, foi mais caro e mais lento.</aside>
+<h3>Desempenho em programação</h3>
+${codeTable([0,2,5])}
+<p>O ${M} supera o ${K} em dois dos três testes. No Terminal-Bench 4.1, o ${K} marcou 68,2% e o ${M}, 56,1%.</p>`)
+const plans=['Go','Go Teams','Go Plus'],fee=[10,20,40],rates=[[D,100,105,200,.15,.003,.60],[K,60,65,120,2,.2,10],[G,15,20,60,1.4,.26,4.4],[F,60,65,180,.15,.03,.5],[Q,15,20,60,1.5,.075,4.5],[M,15,20,60,.8,.05,3.1]]
+const unit=(r,c=.9)=>.99*((1-c)*r[4]+c*r[5])+.01*r[6],cap=(r,i)=>r[i+1]/unit(r),basis='Estimativa fora do pico com 1% de saída e 90% da entrada em cache.'
+const zcap=(credits,cache=.9)=>credits*30/7/(50*(.99*((1-cache)*4.6+cache*1.1)+.01*16))
+const kimiPrices='https://www.kimi.ai/help/membership/membership-pricing',kimiCapacity=cache=>12.5*.278/(.99*(1-cache)*.085+.01*.82)
+const kimiEstimate=kimiCapacity(.9)
+const kimi='https://www.kimi.com/code/docs/en/kimi-code/membership.html',mini='https://code.minimax.io/tools/deepseek-flash',claude='https://claude.com/pricing',lite=zcap(10000),glmGo=cap(rates[2],0),fams=O+'<br>Claude Sonnet 5.5 · Claude Haiku 5.5'
+const zaiPlans=[['Lite',18,10000,2000],['Pro',80,60000,12000],['Max',168,140000,28000]]
+const kimiPlans=[['Plus',19],['Pro',39],['Max',99],['Ultra',199]]
+const zaiMax=zaiPlans[2]
+add('planos','Provedores e planos',`
+${table(['Plano','US$/mês','Modelos em análise','Limite por titular'],[
+...plans.map((x,i)=>[link('OpenCode '+x,go),fee[i],'6 modelos da comparação','20% em 5 h · 50% por semana']),
+...zaiPlans.map(([name,price,weekly,window])=>[link('Z.ai · GLM Coding '+name,z),price,G+' e '+F,num(window)+' créditos em 5 h · '+num(weekly)+' por semana']),
+[link('Kimi · Plus / Pro / Max / Ultra',kimiPrices),'19 / 39 / 99 / 199',K,'Janela de 5 h · saldo mensal variável'],
+[link('MiniMax · Go / Explore',mini),'22 / 55',M,'1× / 3× a cota semanal do MiniMax Go'],
+[link('Anthropic · Pro / Max / Ultra',claude),'20 / 100 / 200',fams,'1× / 5× / 10× a cota semanal do Pro']],'offers')}
+<aside><b>O que muda no Go Teams?</b> Fatura única, gestão de membros e US$ 5 a mais no limite de cada modelo. A tarifa por token é igual.</aside>
+<h3>Capacidade por modelo e por plano</h3>
+<p>Milhões de tokens estimados em 30 dias, usando toda a cota em um modelo por vez.</p>
+${table(['Plano','US$/mês',G,K],[
+...plans.map((name,i)=>['OpenCode '+name,fee[i],num(cap(rates[2],i),1),num(cap(rates[1],i),1)]),
+...zaiPlans.map(([name,price,weekly])=>['Z.ai GLM Coding '+name,price,num(zcap(weekly),1),'Não inclui']),
+...kimiPlans.map(([name,price])=>['Kimi '+name,price,'Não inclui',name==='Pro'?'≈ '+num(kimiEstimate)+'*':'Cota não divulgada'])
+].sort((a,b)=>a[1]-b[1]))}
+<small>* A estimativa do Kimi Pro usa medições do plano chinês. As cotas podem variar por região.</small>
+<h3>Como o OpenCode desconta o uso</h3>
+<p>O Go custa <b>US$ 10 por mês</b>. Os US$ 100 do ${D} são o valor de uso incluído se só esse modelo for usado. Consumir US$ 10 desse limite gasta 10% da cota compartilhada.</p>
+${table([link('Modelo',prices),...plans.map((x,i)=>x+' <small>US$ '+fee[i]+'</small>'),...['Entrada','Cache','Saída'].map(x=>x+'<br><small>US$/milhão</small>')],rates.map(r=>[r[0],...r.slice(1,4).map((v,i)=>'<b>'+num(cap(r,i),1)+' M</b><small>US$ '+v+' de uso</small>'),...r.slice(4).map(v=>num(v,v<.1?3:2))]),'picks')}
+<small>M = milhões de tokens estimados. Cada plano mostra o limite mensal de uso disponibilizado para cada modelo. Os limites não se somam.</small>
+<aside><b>Do Go para o Go Plus,</b> a capacidade dobra para ${D} e ${K}, triplica para ${F} e quadruplica para ${M}, ${Q} e ${G}.</aside>
+${detail('Horários mais baratos',`<dl class="schedule"><dt>OpenCode · ${D}</dt><dd>Segunda a sexta · 1h às 3h e 7h às 22h</dd><dt></dt><dd>Sexta às 22h até domingo às 22h</dd><dt>Z.ai · 50% menos créditos</dt><dd>Segunda a sexta · 0h às 3h e 7h à meia-noite</dd><dt></dt><dd>Sábado e domingo · o dia todo</dd></dl><small>Horário de Brasília</small>`)}
+${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, custa menos que o Go. Acima disso, a assinatura pode sair mais barata porque o provedor subsidia parte do uso incluído.')}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+`)
+const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
+add('custos','Uso histórico',`
+<div class="history"><h3>Utilizado pela equipe entre 12/11 e 16/12/2026</h3>
+<p>34 dias de registros</p>
+<div class="stats"><div>Requisições<strong>132.778</strong></div><div>Tokens usados<strong>23,857 bilhões</strong></div><div>Economia informada pelo cache<strong>23,025 bilhões</strong></div></div></div>
+`)
+const ds=cap(rates[0],0)
+add('decisao','Recomendações',`
+<div class="choice"><h3>1 · Manter o ${K}<br>e começar com o ${D} no OpenCode</h3>
+<ul>
+<li><b>Para planejar e revisar,</b> usar o ${K}, que supera o ${G} nas avaliações de inteligência geral e no Terminal-Bench 4.1. Vale testar a velocidade nos planos próprios em horários diferentes antes de trocar.</li>
+<li><b>Para executar,</b> trocar o ${F} pelo ${D}. O ${D} superou o ${F} em inteligência geral e nos três testes de programação. Nos testes de agentes, foi mais rápido e barato. No Go, a mesma mensalidade cobre ${num(ds/cap(rates[3],0),1)} vezes mais tokens.</li>
+</ul>
+<p><b>Começar pelo Go de US$ 10.</b> O catálogo permite usar novos modelos de ponta à medida que forem incluídos, sem mudar de plano.</p></div>
+<h3>2 · Executar e revisar no OpenCode</h3>
+<p>Usar ${M} para planejar e revisar, e ${D} para executar. No FrontierCode-AA 2.0, o ${M} acertou 32,9%, contra 25,5% do ${K}. O ${K} teve melhor pontuação no Terminal-Bench 4.1.</p>
+<h3>3 · Priorizar qualidade</h3>
+<p>As famílias Claude, GPT e Gemini estão entre as primeiras nas avaliações de agentes e inteligência geral. O custo por tarefa pode subir. Código mais seguro e com menos bugs pode reduzir o retrabalho, o tempo e o consumo de tokens.</p>
+<h3>4 · Priorizar segurança</h3>
+<p>O ${O} foi o mais resistente a ataques de prompt injection indireta entre 25 modelos avaliados. Para escrever código mais seguro, usar o ${O} para planejar e revisar vulnerabilidades, o Claude Sonnet 5.5 para implementar e o Claude Haiku 5.5 para tarefas simples.</p>`)
+const simulatorPlans=[
+  {name:'OpenCode '+plans[0],price:fee[0],openCode:0},
+  {name:'Z.ai GLM Coding Max',price:zaiMax[1],volume:cache=>zcap(zaiMax[2],cache),model:G},
+  {name:'Kimi Pro',price:kimiPlans[1][1],volume:kimiCapacity,model:K},
+]
+const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
+add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
+<p>O histórico do pool indica cerca de <b>${bi(t)} de tokens em 30 dias</b>. Cada coluna simula o uso exclusivo de um modelo.</p>
+${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2,3].map(j=>'<b>'+coverage(rates[j],i)+'</b>')]))}
+<div id="scenario">
+  <div class="controls">
+    <h3>Simulador de assinaturas</h3>
+    <div class="models">
+      <label>Modelo principal no OpenCode<select id="primary-model">${modelOptions}</select></label>
+      <label>Segundo modelo no OpenCode<select id="secondary-model"><option value="">Nenhum</option>${modelOptions}</select></label>
+    </div>
+    <label class="split-label" id="split-field" hidden>
+      <span>Tokens para o segundo modelo <output id="split-value"></output></span>
+      <input id="model-split" type="range" min="0" max="100" step="0.5" value="10">
+    </label>
+    <div class="plan-list">${simulatorPlans.map(({name,price,model},i)=>`
+      <div class="plan-line">
+        <div><b>${name}</b><small>US$ ${price}/mês${model?' · '+model:''}</small></div>
+        <div class="stepper" data-plan="${i}">
+          <button type="button" data-change="-1" aria-label="Remover uma assinatura ${name}">−</button>
+          <output>0</output>
+          <button type="button" data-change="1" aria-label="Adicionar uma assinatura ${name}">+</button>
+        </div>
+      </div>`).join('')}
+    </div>
+    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. A estimativa do Kimi Pro usa medições do plano chinês.')}
+  </div>
+  <div class="forecast">
+    <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
+    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong></div>
+    <div>
+      <div class="result-line">Cobertura mensal<b id="forecast-percent"></b></div>
+      <div id="forecast-bar"><div></div></div>
+      <small id="forecast-gap"></small>
+    </div>
+    <div class="result-line">Demanda estimada<b>${bi(t)}</b></div>
+  </div>
+</div>
+<h3>Planos para priorizar qualidade</h3>
+${table(['Família','Planos individuais pagos (US$/mês)','Média simples'],[
+[link('Gemini','https://gemini.google/us/subscriptions/?hl=en'),'Plus 4,99 · Pro 19,99 · Ultra 5× 99,99 · Ultra 20× 199,99','81,24'],
+[link('GPT','https://chatgpt.com/pricing/'),'Go 8 · Plus 20 · Pro 100 / 200 / 500','165,60'],
+[link('Claude',claude),'Pro 20 · Max 100 · Ultra 200','106,67']
+])}
+<small>Preços de tabela nos EUA, por titular, com cobrança mensal. Cada faixa conta como um plano na média.</small>`)
+document.querySelector('main').innerHTML=sections.map(([id,title,body],i)=>'<section id="'+id+'"><h'+(i?2:1)+'><i>0'+(i+1)+'</i>'+title+'</h'+(i?2:1)+'>'+body+'</section>').join('')
+document.querySelectorAll('.offers td').forEach(cell=>{
+  cell.dataset.label=['','US$/mês','Modelos','Limite'][cell.cellIndex]
+  const value=document.createElement('span')
+  value.append(...cell.childNodes)
+  cell.append(value)
+})
+document.querySelector('nav').innerHTML=sections.map(([id,title],i)=>'<a href="#'+id+'" title="'+title+'" aria-label="'+title+'">0'+(i+1)+'</a>').join('')
+const scenario=document.querySelector('#scenario')
+const steppers=[...scenario.querySelectorAll('.stepper')]
+const primary=scenario.querySelector('#primary-model')
+const secondary=scenario.querySelector('#secondary-model')
+const split=scenario.querySelector('#model-split')
+const cacheSwitch=scenario.querySelector('#cache-switch')
+const counts=simulatorPlans.map(()=>0)
+const formatVolume=value=>value>=1000?bi(value):num(value,1)+' mi'
+
+function updateScenario(){
+  const cache=cacheSwitch.checked ? 0.9 : 0
+  const useSecond=secondary.value!=='' && secondary.value!==primary.value
+  scenario.querySelector('#split-field').hidden=!useSecond
+  const fraction=useSecond?Number(split.value)/100:0
+  scenario.querySelector('#split-value').textContent=num(fraction*100,1)+'%'
+  scenario.querySelector('#cache-label').textContent=cache?'90% da entrada reaproveitada':'Toda a entrada a preço cheio'
+  let cost=0, volume=0
+  simulatorPlans.forEach(({price,openCode,volume:fixedVolume},index)=>{
+    const count=counts[index]
+    steppers[index].querySelector('output').value=count
+    steppers[index].querySelector('[data-change="-1"]').disabled=count===0
+    if(!count) return
+    cost+=price*count
+    if(fixedVolume){
+      volume+=fixedVolume(cache)*count
+      return
+    }
+    const primaryRate=rates[Number(primary.value)]
+    const secondRate=rates[Number(secondary.value)]
+    const quotaPerMillion=(1-fraction)*unit(primaryRate,cache)/primaryRate[openCode+1]
+      + fraction*unit(secondRate,cache)/secondRate[openCode+1]
+    volume+=count/quotaPerMillion
+  })
+  const percent=100*volume/t
+  scenario.querySelector('#forecast-cost').textContent='US$ '+num(cost)
+  scenario.querySelector('#forecast-percent').textContent=num(percent,percent<1&&percent>0?2:1)+'%'
+  scenario.querySelector('#forecast-bar div').style.width=Math.min(100,percent)+'%'
+  scenario.querySelector('#forecast-gap').textContent=!volume?'Use + para adicionar uma assinatura.':
+    (volume>=t?'Sobra estimada de ':'Faltam ')+formatVolume(Math.abs(t-volume))+' tokens'
+}
+scenario.addEventListener('input',updateScenario)
+scenario.addEventListener('click',event=>{
+  const button=event.target.closest('button[data-change]')
+  if(!button) return
+  const index=Number(button.closest('.stepper').dataset.plan)
+  counts[index]=Math.max(0,counts[index]+Number(button.dataset.change))
+  updateScenario()
+})
+updateScenario()
+function mark(){const i=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.4).length-1;document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('on',i===j))}
+onscroll=mark;mark()
+</script></html>
+
+
