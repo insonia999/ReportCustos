@@ -204,10 +204,19 @@ ${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, c
 
 `)
 const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
+const currentPlans=[
+  {name:'Z.ai',count:3,price:1100,model:G,volume:cache=>zcap(zaiMax[2],cache)},
+  {name:'Kimi',count:1,price:1200,model:K,volume:kimiCapacity},
+]
+const reais=value=>'R$ '+num(value)
+const currentCost=currentPlans.reduce((total,plan)=>total+plan.count*plan.price,0)
+const currentPlanSummary=`${currentPlans[0].count} planos Z.ai a cerca de ${reais(currentPlans[0].price)} cada e ${currentPlans[1].count} plano Kimi a cerca de ${reais(currentPlans[1].price)}.`
 add('custos','Uso histórico',`
 <div class="history"><h3>Utilizado pela equipe entre 12/11 e 16/12/2026</h3>
 <p>34 dias de registros</p>
 <div class="stats"><div>Requisições<strong>132.778</strong></div><div>Tokens usados<strong>23,857 bilhões</strong></div><div>Economia informada pelo cache<strong>23,025 bilhões</strong></div></div></div>
+<h3>Assinaturas atuais</h3>
+<p>${currentPlanSummary} Considerando esses valores por mês, o gasto atual é de cerca de <b>${reais(currentCost)} por mês</b>.</p>
 `)
 const ds=cap(rates[0],0)
 add('decisao','Recomendações',`
@@ -225,8 +234,7 @@ add('decisao','Recomendações',`
 <p>O ${O} foi o mais resistente a ataques de prompt injection indireta entre 25 modelos avaliados. Para escrever código mais seguro, usar o ${O} para planejar e revisar vulnerabilidades, o Claude Sonnet 5.5 para implementar e o Claude Haiku 5.5 para tarefas simples.</p>`)
 const simulatorPlans=[
   {name:'OpenCode '+plans[0],price:fee[0],openCode:0},
-  {name:'Z.ai GLM Coding Max',price:zaiMax[1],volume:cache=>zcap(zaiMax[2],cache),model:G},
-  {name:'Kimi Pro',price:kimiPlans[1][1],volume:kimiCapacity,model:K},
+  ...currentPlans,
 ]
 const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
 add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
@@ -245,7 +253,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
     </label>
     <div class="plan-list">${simulatorPlans.map(({name,price,model},i)=>`
       <div class="plan-line">
-        <div><b>${name}</b><small>US$ ${price}/mês${model?' · '+model:''}</small></div>
+        <div><b>${name}</b><small>${model?'≈ '+reais(price):'US$ '+num(price)}/mês${model?' · '+model:''}</small></div>
         <div class="stepper" data-plan="${i}">
           <button type="button" data-change="-1" aria-label="Remover uma assinatura ${name}">−</button>
           <output>0</output>
@@ -253,11 +261,11 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
         </div>
       </div>`).join('')}
     </div>
-    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. A estimativa do Kimi Pro usa medições do plano chinês.')}
+    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Como as cotas atuais não foram informadas, a cobertura usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e uma estimativa do Kimi Pro chinês. Os custos informados para Z.ai e Kimi foram tratados como mensais por plano.')}
   </div>
   <div class="forecast">
     <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
-    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong></div>
+    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong><small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small></div>
     <div>
       <div class="result-line">Cobertura mensal<b id="forecast-percent"></b></div>
       <div id="forecast-bar"><div></div></div>
@@ -287,7 +295,7 @@ const primary=scenario.querySelector('#primary-model')
 const secondary=scenario.querySelector('#secondary-model')
 const split=scenario.querySelector('#model-split')
 const cacheSwitch=scenario.querySelector('#cache-switch')
-const counts=simulatorPlans.map(()=>0)
+const counts=simulatorPlans.map(plan=>plan.count??0)
 const formatVolume=value=>value>=1000?bi(value):num(value,1)+' mi'
 
 function updateScenario(){
@@ -297,17 +305,18 @@ function updateScenario(){
   const fraction=useSecond?Number(split.value)/100:0
   scenario.querySelector('#split-value').textContent=num(fraction*100,1)+'%'
   scenario.querySelector('#cache-label').textContent=cache?'90% da entrada reaproveitada':'Toda a entrada a preço cheio'
-  let cost=0, volume=0
+  let costBRL=0, costUSD=0, volume=0
   simulatorPlans.forEach(({price,openCode,volume:fixedVolume},index)=>{
     const count=counts[index]
     steppers[index].querySelector('output').value=count
     steppers[index].querySelector('[data-change="-1"]').disabled=count===0
     if(!count) return
-    cost+=price*count
     if(fixedVolume){
+      costBRL+=price*count
       volume+=fixedVolume(cache)*count
       return
     }
+    costUSD+=price*count
     const primaryRate=rates[Number(primary.value)]
     const secondRate=rates[Number(secondary.value)]
     const quotaPerMillion=(1-fraction)*unit(primaryRate,cache)/primaryRate[openCode+1]
@@ -315,7 +324,14 @@ function updateScenario(){
     volume+=count/quotaPerMillion
   })
   const percent=100*volume/t
-  scenario.querySelector('#forecast-cost').textContent='US$ '+num(cost)
+  const cost=scenario.querySelector('#forecast-cost')
+  cost.textContent=costBRL?'≈ '+reais(costBRL):costUSD?'US$ '+num(costUSD):reais(0)
+  if(costBRL && costUSD){
+    const usd=document.createElement('small')
+    usd.style.display='block'
+    usd.textContent='+ US$ '+num(costUSD)
+    cost.append(usd)
+  }
   scenario.querySelector('#forecast-percent').textContent=num(percent,percent<1&&percent>0?2:1)+'%'
   scenario.querySelector('#forecast-bar div').style.width=Math.min(100,percent)+'%'
   scenario.querySelector('#forecast-gap').textContent=!volume?'Use + para adicionar uma assinatura.':
