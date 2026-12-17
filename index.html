@@ -145,6 +145,7 @@ const speedTests=[
   {name:D,provider:'OpenCode Free',rounds:[
     {total:1.7,ttft:1.1,rate:158,output:84,cache:3},
     {total:0.9,ttft:0.8,rate:311,output:14,cache:57},
+    {total:1.6,ttft:1.5,rate:286,output:12,cache:3},
   ]},
   {name:G,provider:'PoolNinja',rounds:[
     {total:8.6,ttft:5.4,rate:53,output:163,cache:0},
@@ -195,8 +196,8 @@ const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=
 const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
 <div class="speed-heading">
-  <span><b>OpenChamber</b> · Média de 3 testes por modelo, exceto o DeepSeek (2)</span>
-  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:37-03:00">17/12/2026 · 12:37 BRT</time></span>
+  <span><b>OpenChamber</b> · Média de 3 testes por modelo</span>
+  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T14:19-03:00">17/12/2026 · 14:19 BRT</time></span>
 </div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
   speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',rounds=>{
