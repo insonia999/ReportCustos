@@ -48,6 +48,7 @@
 @media(prefers-reduced-motion:reduce){#forecast-bar div,.toggle-line input:before{transition:none}}
 @media(max-width:600px){.schedule{grid-template-columns:1fr;gap:3px}.schedule dt:empty{display:none}.schedule dt:not(:first-child):not(:empty){margin-top:8px}}
 .ends .low{color:var(--s)}
+.quality-plans{list-style:none;padding-inline-start:0}
 @media(max-width:1050px){
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:56px}
   nav{display:flex;position:sticky;z-index:5;top:0;left:auto;justify-content:space-evenly;gap:0;background:#faf7f2;border-bottom:1px solid var(--l);padding:5px 0}
@@ -266,7 +267,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
   </div>
 </div>
 <h3>Planos para priorizar qualidade</h3>
-<ul>
+<ul class="quality-plans" role="list">
   <li><b>${link('Gemini','https://gemini.google/us/subscriptions/?hl=en')}</b> · Plus 4,99 · Pro 19,99 · Ultra 5× 99,99 · Ultra 20× 199,99</li>
   <li><b>${link('GPT','https://chatgpt.com/pricing/')}</b> · Go 8 · Plus 20 · Pro 100 / 200 / 500</li>
   <li><b>${link('Claude',claude)}</b> · Pro 20 · Max 100 · Ultra 200</li>
