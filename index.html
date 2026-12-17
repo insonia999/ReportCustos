@@ -141,7 +141,6 @@ const speedTests=[
   ]},
   {name:D,provider:'OpenCode Free',rounds:[
     {total:1.7,ttft:1.1,rate:158,output:84,cache:3},
-    {total:2.6,firstOutput:2.5,output:16,cache:57},
     {total:0.9,ttft:0.8,rate:311,output:14,cache:57},
   ]},
   {name:G,provider:'PoolNinja',rounds:[
@@ -159,7 +158,7 @@ const benchmarkSpeeds=[
   [99,'glm-5-4'],
   [62,'glm-5-3-flash'],
 ]
-const waitTime=round=>round.ttft??round.firstOutput
+const waitTime=round=>round.ttft
 const averageMetric=(rounds,read)=>rounds.reduce((sum,round)=>sum+read(round),0)/rounds.length
 const averageCell=(rounds,read,format)=>format(averageMetric(rounds,read))
 const seconds=value=>num(value,Math.round(value*100)%10===0?1:2)+' s'
@@ -168,17 +167,17 @@ const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=
 const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
 <div class="speed-heading">
-  <span><b>OpenChamber</b> · Média de 2 testes por modelo, 3 para o DeepSeek</span>
-  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:09-03:00">17/12/2026 · 12:09 BRT</time></span>
+  <span><b>OpenChamber</b> · Média de 2 testes por modelo</span>
+  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:10-03:00">17/12/2026 · 12:10 BRT</time></span>
 </div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
-  speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após a primeira saída</span></small>',rounds=>{
+  speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',rounds=>{
     const total=averageMetric(rounds,r=>r.total)
     const wait=averageMetric(rounds,waitTime)
     return '<strong>'+seconds(total)+'</strong><div class="track"><div class="bar" style="width:'+(100*total/maxTestTime)+'%"><div style="width:'+(100*wait/total)+'%"></div></div></div>'
   }),
-  speedRow('Espera até a primeira saída',rounds=>averageCell(rounds,waitTime,seconds)),
-  speedRow('Após a primeira saída',rounds=>averageCell(rounds,r=>r.total-waitTime(r),seconds)),
+  speedRow('Espera até o primeiro token',rounds=>averageCell(rounds,waitTime,seconds)),
+  speedRow('Após o primeiro token',rounds=>averageCell(rounds,r=>r.total-waitTime(r),seconds)),
   speedRow('Velocidade da resposta (tok/s)',rounds=>{
     const measured=rounds.filter(r=>Number.isFinite(r.rate))
     if(!measured.length) return '—'
