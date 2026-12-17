@@ -50,7 +50,10 @@
 .ends .low{color:var(--s)}
 .quality-plans{list-style:none;padding-inline-start:0}
 .hero th,.hero td{width:20%}
-.hero .bar-total-only{background:#756f68}
+.speed-heading{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;color:#5c5550}
+.speed-status{display:flex;align-items:center;gap:8px;margin-left:auto;font-size:13px}
+.speed-status b{background:#ddf3f5;color:#075c64;padding:4px 10px;border-radius:20px}
+.hero td small{display:block;font-size:12px}
 .wrap .hero tbody tr:last-child>*{background:#eeece8;color:#5c5550}
 .hero tbody tr:last-child a{color:inherit}
 @media(max-width:1050px){
@@ -138,7 +141,7 @@ const speedTests=[
   ]},
   {name:D,provider:'OpenCode Free',rounds:[
     {total:1.7,ttft:1.1,rate:158,output:84,cache:3},
-    {total:2.6,output:16,cache:57},
+    {total:2.6,firstOutput:2.5,output:16,cache:57},
   ]},
   {name:G,provider:'PoolNinja',rounds:[
     {total:8.6,ttft:5.4,rate:53,output:163,cache:0},
@@ -155,32 +158,30 @@ const benchmarkSpeeds=[
   [99,'glm-5-4'],
   [62,'glm-5-3-flash'],
 ]
-const averageMetric=(rounds,read)=>{
-  const values=rounds.map(read).filter(Number.isFinite)
-  return {value:values.reduce((sum,n)=>sum+n,0)/values.length,count:values.length}
-}
-const averageCell=(rounds,read,format)=>{
-  const {value,count}=averageMetric(rounds,read)
-  if(!count) return '—'
-  return format(value)+(count===1?'<sup title="Uma medição disponível">*</sup>':'')
-}
-const seconds=value=>num(value,1)+' s'
+const waitTime=round=>round.ttft??round.firstOutput
+const averageMetric=(rounds,read)=>rounds.reduce((sum,round)=>sum+read(round),0)/rounds.length
+const averageCell=(rounds,read,format)=>format(averageMetric(rounds,read))
+const seconds=value=>num(value,Math.round(value*100)%10===0?1:2)+' s'
 const flexibleNumber=value=>num(value,Number.isInteger(value)?0:1)
-const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=>r.total).value))
+const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=>r.total)))
 const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
-<p><b>OpenChamber</b> · Média de duas rodadas. <small>* Uma medição disponível.</small></p>
+<div class="speed-heading">
+  <span><b>OpenChamber</b> · Média de duas rodadas</span>
+  <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T12:08-03:00">17/12/2026 · 12:08 BRT</time></span>
+</div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
-  speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após o primeiro token</span></small>',rounds=>{
-    const total=averageMetric(rounds,r=>r.total).value
-    const ttft=averageMetric(rounds,r=>r.ttft)
-    const fullBreakdown=ttft.count===rounds.length
-    const breakdown=fullBreakdown?'<div style="width:'+(100*ttft.value/total)+'%"></div>':''
-    return '<strong>'+seconds(total)+'</strong><div class="track"><div class="bar'+(fullBreakdown?'':' bar-total-only')+'" style="width:'+(100*total/maxTestTime)+'%">'+breakdown+'</div></div>'
+  speedRow('Tempo total<br><small><em>Espera</em> + <span class="green">após a primeira saída</span></small>',rounds=>{
+    const total=averageMetric(rounds,r=>r.total)
+    const wait=averageMetric(rounds,waitTime)
+    return '<strong>'+seconds(total)+'</strong><div class="track"><div class="bar" style="width:'+(100*total/maxTestTime)+'%"><div style="width:'+(100*wait/total)+'%"></div></div></div>'
   }),
-  speedRow('Espera até o primeiro token',rounds=>averageCell(rounds,r=>r.ttft,seconds)),
-  speedRow('Após o primeiro token',rounds=>averageCell(rounds,r=>r.total-r.ttft,seconds)),
-  speedRow('Velocidade da resposta (tok/s)',rounds=>averageCell(rounds,r=>r.rate,flexibleNumber)),
+  speedRow('Espera até a primeira saída',rounds=>averageCell(rounds,waitTime,seconds)),
+  speedRow('Após a primeira saída',rounds=>averageCell(rounds,r=>r.total-waitTime(r),seconds)),
+  speedRow('Velocidade da resposta (tok/s)',rounds=>{
+    if(rounds[1].rate==null) return rounds[0].rate+'<small>1ª rodada</small>'
+    return averageCell(rounds,r=>r.rate,flexibleNumber)
+  }),
   speedRow('Saída (tokens)',rounds=>averageCell(rounds,r=>r.output,flexibleNumber)),
   speedRow('Cache',rounds=>averageCell(rounds,r=>r.cache,n=>flexibleNumber(n)+'%')),
   ['Velocidade declarada<br><small>Artificial Analysis · tok/s</small>',...benchmarkSpeeds.map(([rate,slug])=>link(rate,aa+'models/'+slug))],
