@@ -200,7 +200,7 @@ const maxTestTime=Math.max(...speedTests.map(({rounds})=>averageMetric(rounds,r=
 const speedRow=(label,read)=>[label,...speedTests.map(({rounds})=>read(rounds))]
 add('velocidade','Teste de velocidade',`
 <div class="speed-heading">
-  <span><b>OpenChamber</b> · Média de 4 testes por modelo</span>
+  <span><b>OpenChamber</b> · A média de 4 testes por modelo</span>
   <span class="speed-status"><b>Atualizando</b><time datetime="2026-12-17T16:45-03:00">17/12/2026 · 16:45 BRT</time></span>
 </div>
 ${table(['',...speedTests.map(({name,provider})=>name+(provider?'<br><small>'+provider+'</small>':''))],[
