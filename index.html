@@ -301,18 +301,18 @@ ${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, c
 `)
 const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
 const currentPlans=[
-  {name:'Z.ai',count:3,totalBRL:1100,model:G,reference:'cota Max estimada',volume:cache=>zcap(zaiMax[2],cache)},
-  {name:'Kimi Ultra',count:1,totalBRL:1200,model:K,reference:'projeção Wokey',volume:kimiUltraCapacity},
+  {name:'Z.ai GLM Coding Max',count:3,price:1100,model:G,reference:'140 mil créditos/semana',volume:cache=>zcap(zaiMax[2],cache)},
+  {name:'Kimi Ultra',count:1,price:1200,model:K,reference:'projeção Wokey',volume:kimiUltraCapacity},
 ]
 const reais=value=>'R$ '+num(value)
-const currentCost=currentPlans.reduce((total,plan)=>total+plan.totalBRL,0)
-const currentPlanSummary=`${currentPlans[0].count} planos Z.ai somam cerca de ${reais(currentPlans[0].totalBRL)} e o plano Kimi custa cerca de ${reais(currentPlans[1].totalBRL)}.`
+const currentCost=currentPlans.reduce((total,plan)=>total+plan.count*plan.price,0)
+const currentPlanSummary=currentPlans.map(plan=>`${plan.count} × ${plan.name} (${reais(plan.price)}${plan.count>1?' cada':''})`).join(' e ')
 add('custos','Uso histórico',`
 <div class="history"><h3>Utilizado pela equipe entre 12/11 e 16/12/2026</h3>
 <p>34 dias de registros</p>
 <div class="stats"><div>Requisições<strong>132.778</strong></div><div>Tokens usados<strong>23,857 bilhões</strong></div><div>Economia informada pelo cache<strong>23,025 bilhões</strong></div></div></div>
 <h3>Assinaturas atuais</h3>
-<p>Os ${currentPlanSummary} O gasto mensal é de aproximadamente <b>${reais(currentCost)}</b>.</p>
+<p>Planos prováveis — ${currentPlanSummary}. Total mensal aproximado de <b>${reais(currentCost)}</b>.</p>
 `)
 const ds=cap(rates[0],0)
 add('decisao','Recomendações',`
@@ -330,7 +330,7 @@ add('decisao','Recomendações',`
 <p>O ${O} foi o mais resistente a ataques de prompt injection indireta entre 25 modelos avaliados. Para escrever código mais seguro, usar o ${O} para planejar e revisar vulnerabilidades, o Claude Sonnet 5.5 para implementar e o Claude Haiku 5.5 para tarefas simples.</p>`)
 const simulatorPlans=[
   {name:'OpenCode '+plans[0],price:fee[0],openCode:0},
-  ...currentPlans.map(plan=>({...plan,price:plan.totalBRL/plan.count})),
+  ...currentPlans,
 ]
 const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
 add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
@@ -349,7 +349,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
     </label>
     <div class="plan-list">${simulatorPlans.map(({name,price,model,reference},i)=>`
       <div class="plan-line">
-        <div><b>${name}</b><small>${model?'≈ R$ '+num(price,Number.isInteger(price)?0:2):'US$ '+num(price)}/mês${name==='Z.ai'?' em média':''}</small>${model?'<small>'+model+' · '+reference+'</small>':''}<small class="plan-share"></small></div>
+        <div><b>${name}</b><small>${model?'≈ R$ '+num(price,Number.isInteger(price)?0:2):'US$ '+num(price)}/mês</small>${model?'<small>'+model+' · '+reference+'</small>':''}<small class="plan-share"></small></div>
         <div class="stepper" data-plan="${i}">
           <button type="button" data-change="-1" aria-label="Remover uma assinatura ${name}">−</button>
           <output>0</output>
