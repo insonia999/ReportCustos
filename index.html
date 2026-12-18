@@ -8,50 +8,6 @@
 @media(max-width:1050px){.scale{height:auto;border-left:5px solid var(--s);padding-left:14px}.pin,.pin b{position:relative;left:auto;top:auto;transform:none;display:block}.pin:after{top:5px;left:-24px}.pin:before,.axis,.ends{display:none}}
 .rank span{min-width:58px}.rank thead th:nth-child(4){text-align:right}.choice p{color:white}.choice h3{color:#daff00;margin:0 0 12px}.choice p:last-child{margin-bottom:0}#simulacao h2{font-size:clamp(30px,3.6vw,43px)}.picks td small{display:block}.picks th,.picks td{padding:10px}.picks thead small{font-size:12px}@media(max-width:1050px){.scale .ends{display:flex;position:static;margin-bottom:10px}.scale{display:flex;flex-direction:column}.ends{order:-1}}
 #simulacao table th,#simulacao table td{padding:10px 9px;font-size:14px}#simulacao .wrap:first-of-type th{white-space:normal}#simulacao .wrap:first-of-type td{min-width:72px}.rank thead span:first-of-type{color:var(--p)}.schedule{display:grid;grid-template-columns:max-content 1fr;gap:6px 20px;margin:10px 0;font-size:14px}.schedule dt{font-weight:700}.schedule dd{margin:0}.choice h3{letter-spacing:-.015em}.choice ul{padding-left:22px}.choice li+li{margin-top:8px}
-#scenario{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(24px,4vw,52px);margin:clamp(36px,4vw,52px) 0 16px;font-variant-numeric:tabular-nums}
-#scenario button,#scenario select{font:inherit;color:inherit;cursor:pointer}
-.controls,.forecast{min-width:0}
-.forecast{padding:clamp(18px,2.4vw,32px);border-radius:20px}
-.controls h3{margin:0 0 18px}
-.models{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.models label,.split-label{display:grid;gap:6px;color:#5c5550;font-size:14px;font-weight:600;min-width:0}
-.models select{width:100%;height:44px;padding:0 9px;border-radius:10px;border:1px solid #cfc7bf;background:#faf7f2}
-.split-label{margin-top:14px}
-.split-label[hidden]{display:none}
-.split-label input{width:100%;accent-color:var(--p);cursor:pointer}
-.split-label output{float:right;color:var(--p)}
-.plan-list{margin-top:16px}
-.plan-line,.toggle-line,.result-line{display:flex;align-items:center;justify-content:space-between;gap:10px}
-.plan-line{padding:10px 0;border-top:1px solid var(--l)}
-.plan-line small,.toggle-line small{display:block}
-.stepper{display:flex;align-items:center;border-radius:32px;padding:3px;background:#f3eee6}
-.stepper output{min-width:38px;text-align:center;font-weight:700}
-.stepper button{border-radius:50%;background:#fff;border:0;width:34px;height:34px}
-#scenario .stepper button:last-child{background:var(--s);color:white}
-#scenario .stepper button:hover:enabled{background:var(--p);color:white}
-#scenario button:disabled{opacity:.4;cursor:default}
-.forecast{background:#053a40;color:white;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
-.forecast small{color:#c5dedf}
-#kimi-volume{width:100%;height:44px;padding:0 12px;border:1px solid #cfc7bf;border-radius:10px;background:white;font:inherit;font-size:16px}
-#forecast-percent{overflow-wrap:anywhere}
-#forecast-conversion{display:block;color:#daff00;font-weight:700;font-size:20px;overflow-wrap:anywhere}
-#forecast-exchange{display:block;margin-bottom:6px}
-#forecast-exchange:empty{display:none}
-#forecast-cost{overflow-wrap:anywhere}
-.forecast strong{display:block;font-size:clamp(40px,4vw,56px);margin:6px 0}
-.forecast b{color:white}
-.toggle-line{padding-bottom:16px;border-bottom:1px solid #ffffff38;cursor:pointer}
-.toggle-line input{appearance:none;flex:none;width:48px;height:28px;margin:0;border-radius:22px;background:#789799;padding:4px;cursor:pointer}
-.toggle-line input:checked{background:#daff00}
-.toggle-line input:before{content:'';display:block;width:20px;height:20px;background:#053a40;border-radius:50%;transition:transform .15s}
-.toggle-line input:checked:before{transform:translateX(20px)}
-#forecast-bar{background:#386366;border-radius:20px;overflow:hidden;margin:13px 0 8px}
-#forecast-bar div{height:10px;background:#daff00;border-radius:20px;transition:width .22s}
-#forecast-percent{color:#daff00;font-size:36px}
-.result-line{align-items:baseline}
-.result-line b{white-space:nowrap}
-@media(max-width:880px){#scenario{grid-template-columns:1fr}.forecast{gap:12px}.models{grid-template-columns:1fr}.controls{padding-bottom:12px}}
-@media(prefers-reduced-motion:reduce){#forecast-bar div,.toggle-line input:before{transition:none}}
 @media(max-width:600px){.schedule{grid-template-columns:1fr;gap:3px}.schedule dt:empty{display:none}.schedule dt:not(:first-child):not(:empty){margin-top:8px}}
 .ends .low{color:var(--s)}
 .quality-plans{list-style:none;padding-inline-start:0}
@@ -75,7 +31,6 @@
   .scale .ends{display:contents}
   .ends span{font-size:13px;font-weight:700;line-height:24px}
   .ends .low{order:-1}
-  #scenario{scroll-margin-top:8px}
   .pin:after{left:-26px;top:9px}
   .pin b{font-size:15px;padding:5px 0}
   .wrap{border-radius:14px;overscroll-behavior-x:contain;scrollbar-width:thin}
@@ -89,10 +44,7 @@
   .rank small,.picks thead small{display:block;margin:2px 0 0}
   .wrap .offers td{white-space:normal;min-width:145px}
   .wrap .offers td:last-child{min-width:190px}
-  #scenario select{font-size:16px;min-width:0}
-  .stepper button,summary{min-height:44px}
-  .stepper button{width:44px;touch-action:manipulation}
-  .split-label input{height:36px;margin:0}
+  summary{min-height:44px}
 }
 @media(max-width:700px){
   h1,h2,#simulacao h2{font-size:clamp(28px,8vw,35px);line-height:1.08;text-wrap:balance}
@@ -128,10 +80,6 @@
   .wrap .code thead th{white-space:normal;min-width:100px}
   #planos .wrap:nth-of-type(2) :is(th,td){white-space:normal;font-size:13px;padding:8px 4px}
   #planos .wrap:nth-of-type(2) tr>*:first-child{min-width:86px}
-  #scenario{gap:16px}
-  .controls{padding-bottom:0}
-  .result-line{flex-wrap:wrap;gap:2px 8px}
-  #forecast-percent{font-size:30px}
 }
 </style><nav aria-label="Seções"></nav><main></main><script>
 const D='DeepSeek V4.1 Flash 1214',K='Kimi K3.1 Pro',G='GLM-5.4',F='GLM-5.3-Flash',M='MiniMax M4',Q='Qwen4 Max',O='Claude Opus 5.5',go='https://opencode.ai/docs/console/go/',prices='https://opencode.ai/go',aa='https://artificialanalysis.ai/',hf='https://huggingface.co/',z='https://docs.z.ai/devpack/overview'
@@ -244,12 +192,10 @@ ${codeTable([0,2,5])}
 const plans=['Go','Go Teams','Go Plus'],fee=[10,20,40],rates=[[D,100,105,200,.15,.003,.60],[K,60,65,120,2,.2,10],[G,15,20,60,1.4,.26,4.4],[F,60,65,180,.15,.03,.5],[Q,15,20,60,1.5,.075,4.5],[M,15,20,60,.8,.05,3.1]]
 const unit=(r,c=.9)=>.99*((1-c)*r[4]+c*r[5])+.01*r[6],cap=(r,i)=>r[i+1]/unit(r),basis='Estimativa fora do pico com 1% de saída e 90% da entrada em cache.'
 const zcap=(credits,cache=.9)=>credits*30/7/(50*(.99*((1-cache)*4.6+cache*1.1)+.01*16))
-const kimiPrices='https://www.kimi.ai/help/membership/membership-pricing',kimiCapacity=cache=>12.5*.278/(.99*(1-cache)*.085+.01*.82)
-const kimiEstimate=kimiCapacity(.9)
+const kimiPrices='https://www.kimi.ai/help/membership/membership-pricing'
 const kimi='https://www.kimi.com/code/docs/en/kimi-code/membership.html',mini='https://code.minimax.io/tools/deepseek-flash',claude='https://claude.com/pricing',lite=zcap(10000),glmGo=cap(rates[2],0),fams=O+'<br>Claude Sonnet 5.5 · Claude Haiku 5.5'
 const zaiPlans=[['Lite',18,10000,2000],['Pro',80,60000,12000],['Max',168,140000,28000]]
 const kimiPlans=[['Plus',19],['Pro',39],['Max',99],['Ultra',199]]
-const zaiMax=zaiPlans[2]
 add('planos','Provedores e planos',`
 ${table(['Plano','US$/mês','Modelos em análise','Limite por titular'],[
 ...plans.map((x,i)=>[link('OpenCode '+x,go),fee[i],'6 modelos da comparação','20% em 5 h · 50% por semana']),
@@ -263,9 +209,9 @@ ${table(['Plano','US$/mês','Modelos em análise','Limite por titular'],[
 ${table(['Plano','US$/mês',G,K],[
 ...plans.map((name,i)=>['OpenCode '+name,fee[i],num(cap(rates[2],i),1),num(cap(rates[1],i),1)]),
 ...zaiPlans.map(([name,price,weekly])=>['Z.ai GLM Coding '+name,price,num(zcap(weekly),1),'Não inclui']),
-...kimiPlans.map(([name,price])=>['Kimi '+name,price,'Não inclui',name==='Pro'?'≈ '+num(kimiEstimate)+'*':'Cota não divulgada'])
+...kimiPlans.map(([name,price])=>['Kimi '+name,price,'Não inclui',name==='Ultra'?'Ver estimativa abaixo':'Cota não divulgada'])
 ].sort((a,b)=>a[1]-b[1]))}
-<small>* A estimativa do Kimi Pro usa medições do plano chinês. As cotas podem variar por região.</small>
+<p><b>Kimi Ultra com K3.1 Pro.</b> Se o Ultra oferecer o dobro da cota medida no Max chinês, um mês renderia cerca de <b>294 milhões de tokens só de entrada sem cache</b> ou <b>30 milhões só de saída</b>. Os dois usos dividem a mesma cota. A Kimi não confirmou esses limites.</p>
 <h3>Como o OpenCode desconta o uso</h3>
 <p>O Go custa <b>US$ 10 por mês</b>. Os US$ 100 do ${D} são o valor de uso incluído se só esse modelo for usado. Consumir US$ 10 desse limite gasta 10% da cota compartilhada.</p>
 ${table([link('Modelo',prices),...plans.map((x,i)=>x+' <small>US$ '+fee[i]+'</small>'),...['Entrada','Cache','Saída'].map(x=>x+'<br><small>US$/milhão</small>')],rates.map(r=>[r[0],...r.slice(1,4).map((v,i)=>'<b>'+num(cap(r,i),1)+' M</b><small>US$ '+v+' de uso</small>'),...r.slice(4).map(v=>num(v,v<.1?3:2))]),'picks')}
@@ -296,8 +242,8 @@ ${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, c
 `)
 const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
 const currentPlans=[
-  {name:'Z.ai',count:3,totalBRL:1100,model:G,reference:'cota Max',volume:cache=>zcap(zaiMax[2],cache)},
-  {name:'Kimi',count:1,totalBRL:1200,model:K,reference:'capacidade ajustável'},
+  {name:'Z.ai',count:3,totalBRL:1100},
+  {name:'Kimi',count:1,totalBRL:1200},
 ]
 const reais=value=>'R$ '+num(value)
 const currentCost=currentPlans.reduce((total,plan)=>total+plan.totalBRL,0)
@@ -323,55 +269,9 @@ add('decisao','Recomendações',`
 <p>As famílias Claude, GPT e Gemini estão entre as primeiras nas avaliações de agentes e inteligência geral. O custo por tarefa pode subir. Código mais seguro e com menos bugs pode reduzir o retrabalho, o tempo e o consumo de tokens.</p>
 <h3>4 · Priorizar segurança</h3>
 <p>O ${O} foi o mais resistente a ataques de prompt injection indireta entre 25 modelos avaliados. Para escrever código mais seguro, usar o ${O} para planejar e revisar vulnerabilidades, o Claude Sonnet 5.5 para implementar e o Claude Haiku 5.5 para tarefas simples.</p>`)
-const simulatorPlans=[
-  {name:'OpenCode '+plans[0],price:fee[0],openCode:0},
-  ...currentPlans.map(plan=>({...plan,price:plan.totalBRL/plan.count})),
-]
-const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
 add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
 <p>O histórico do pool indica cerca de <b>${bi(t)} de tokens em 30 dias</b>. Cada coluna simula o uso exclusivo de um modelo.</p>
 ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2,3].map(j=>'<b>'+coverage(rates[j],i)+'</b>')]))}
-<div id="scenario">
-  <div class="controls">
-    <h3>Simulador de assinaturas</h3>
-    <div class="models">
-      <label>Modelo principal no OpenCode<select id="primary-model">${modelOptions}</select></label>
-      <label>Segundo modelo no OpenCode<select id="secondary-model"><option value="">Nenhum</option>${modelOptions}</select></label>
-    </div>
-    <label class="split-label" id="split-field" hidden>
-      <span>Tokens para o segundo modelo <output id="split-value"></output></span>
-      <input id="model-split" type="range" min="0" max="100" step="0.5" value="10">
-    </label>
-    <div class="plan-list">${simulatorPlans.map(({name,price,model,reference},i)=>`
-      <div class="plan-line">
-        <div><b>${name}</b><small>${model?'≈ R$ '+num(price,Number.isInteger(price)?0:2):'US$ '+num(price)}/mês${name==='Z.ai'?' em média':''}</small>${model?'<small>'+model+' · '+reference+'</small>':''}</div>
-        <div class="stepper" data-plan="${i}">
-          <button type="button" data-change="-1" aria-label="Remover uma assinatura ${name}">−</button>
-          <output>0</output>
-          <button type="button" data-change="1" aria-label="Adicionar uma assinatura ${name}">+</button>
-        </div>
-      </div>`).join('')}
-    </div>
-    <label class="split-label" id="kimi-field">Capacidade mensal por conta Kimi (milhões de tokens)
-      <input type="number" min="0" step="any" inputmode="decimal" id="kimi-volume" placeholder="Se souber, informe a cota">
-    </label>
-    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Para estimar a cobertura, o simulador usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e a capacidade mensal informada para a Kimi. Essa capacidade já deve considerar o uso de cache e permanece fixa ao alternar o cache. O simulador divide o gasto total da Z.ai igualmente entre os três planos ao ajustar a quantidade.')}
-  </div>
-  <div class="forecast">
-    <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
-    <div aria-live="polite">Custo mensal<strong id="forecast-cost"></strong>
-      <span id="forecast-conversion"></span>
-      <small id="forecast-exchange"></small>
-      <small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small>
-    </div>
-    <div>
-      <div class="result-line"><span id="coverage-label">Cobertura mensal</span><b id="forecast-percent"></b></div>
-      <div id="forecast-bar"><div></div></div>
-      <small id="forecast-gap"></small>
-    </div>
-    <div class="result-line">Demanda estimada<b>${bi(t)}</b></div>
-  </div>
-</div>
 <h3>Planos para priorizar qualidade</h3>
 <ul class="quality-plans" role="list">
   <li><b>${link('Gemini','https://gemini.google/us/subscriptions/?hl=en')}</b> · Plus 4,99 · Pro 19,99 · Ultra 5× 99,99 · Ultra 20× 199,99</li>
@@ -387,93 +287,6 @@ document.querySelectorAll('.offers td').forEach(cell=>{
   cell.append(value)
 })
 document.querySelector('nav').innerHTML=sections.map(([id,title],i)=>'<a href="#'+id+'" title="'+title+'" aria-label="'+title+'">0'+(i+1)+'</a>').join('')
-const scenario=document.querySelector('#scenario')
-const steppers=[...scenario.querySelectorAll('.stepper')]
-const primary=scenario.querySelector('#primary-model')
-const secondary=scenario.querySelector('#secondary-model')
-const split=scenario.querySelector('#model-split')
-const cacheSwitch=scenario.querySelector('#cache-switch')
-const counts=simulatorPlans.map(plan=>plan.count??0)
-const formatVolume=value=>value>=1000?bi(value):num(value,1)+' mi'
-
-let exchange={rate:5.7207,date:'2026-12-17'}
-const brlAmount=value=>'R$ '+num(value,2)
-function updateScenario(){
-  const cache=cacheSwitch.checked ? 0.9 : 0
-  const useSecond=secondary.value!=='' && secondary.value!==primary.value
-  scenario.querySelector('#split-field').hidden=!useSecond
-  const fraction=useSecond?Number(split.value)/100:0
-  scenario.querySelector('#split-value').textContent=num(fraction*100,1)+'%'
-  scenario.querySelector('#cache-label').textContent=cache?'90% da entrada reaproveitada':'Toda a entrada a preço cheio'
-  let costBRL=0, costUSD=0, volume=0
-  let pendingKimi=0
-  const kimiVolume=scenario.querySelector('#kimi-volume').valueAsNumber
-  scenario.querySelector('#kimi-field').hidden=true
-  simulatorPlans.forEach(({price,openCode,volume:fixedVolume},index)=>{
-    const count=counts[index]
-    steppers[index].querySelector('output').value=count
-    steppers[index].querySelector('[data-change="-1"]').disabled=count===0
-    if(!count) return
-    if(openCode==null){
-      costBRL+=price*count
-      if(fixedVolume){
-        volume+=fixedVolume(cache)*count
-      }else{
-        scenario.querySelector('#kimi-field').hidden=false
-        if(kimiVolume>0) volume+=kimiVolume*count
-        else pendingKimi=count
-      }
-      return
-    }
-    costUSD+=price*count
-    const primaryRate=rates[Number(primary.value)]
-    const secondRate=rates[Number(secondary.value)]
-    const quotaPerMillion=(1-fraction)*unit(primaryRate,cache)/primaryRate[openCode+1]
-      + fraction*unit(secondRate,cache)/secondRate[openCode+1]
-    volume+=count/quotaPerMillion
-  })
-  const percent=100*volume/t
-  const cost=scenario.querySelector('#forecast-cost')
-  const converted=Math.round(costUSD*Math.round(exchange.rate*10000)/100)/100
-  cost.textContent=costBRL?'≈ '+(costUSD?brlAmount(costBRL+converted):reais(costBRL)):costUSD?'US$ '+num(costUSD):reais(0)
-  const prefix=costBRL?'Inclui US$ '+num(costUSD)+' ≈ ':'≈ '
-  scenario.querySelector('#forecast-conversion').textContent=costUSD?prefix+brlAmount(converted):''
-  scenario.querySelector('#forecast-exchange').textContent=costUSD
-    ?'US$ 1 = R$ '+num(exchange.rate,4)+' · '+exchange.date.split('-').reverse().join('/'):''
-  scenario.querySelector('#coverage-label').textContent=pendingKimi?'Cobertura sem Kimi':'Cobertura mensal'
-  scenario.querySelector('#forecast-percent').textContent=pendingKimi && !volume?'A calcular':num(percent,percent<1&&percent>0?2:1)+'%'
-  scenario.querySelector('#forecast-bar div').style.width=Math.min(100,percent)+'%'
-  const gap=scenario.querySelector('#forecast-gap')
-  if(pendingKimi){
-    const required=Math.ceil(Math.max(0,t-volume)*10/pendingKimi)/10
-    gap.textContent=required
-      ? 'Para cobrir o mês, cada conta Kimi precisa entregar '+num(required,1)+' milhões de tokens. O custo já inclui a Kimi.'
-      : 'A capacidade estimada já cobre o mês antes de somar a Kimi.'
-    return
-  }
-  gap.textContent=!volume?'Use + para adicionar uma assinatura.':
-    (volume>=t?'Sobra estimada de ':'Faltam ')+formatVolume(Math.abs(t-volume))+' tokens'
-}
-scenario.addEventListener('input',updateScenario)
-scenario.addEventListener('click',event=>{
-  const button=event.target.closest('button[data-change]')
-  if(!button) return
-  const index=Number(button.closest('.stepper').dataset.plan)
-  counts[index]=Math.max(0,counts[index]+Number(button.dataset.change))
-  updateScenario()
-})
-updateScenario()
-// A cotação datada acima mantém a conversão disponível offline.
-fetch('https://api.frankfurter.dev/v1/latest?base=USD&symbols=BRL')
-  .then(response=>response.json())
-  .then(data=>{
-    const rate=data.rates?.BRL
-    if(data.base==='USD' && Number.isFinite(rate) && rate>0 && data.date>exchange.date){
-      exchange={rate,date:data.date}
-      updateScenario()
-    }
-  })
-  .catch(()=>{})
 function mark(){const i=[...document.querySelectorAll('section')].filter(s=>s.getBoundingClientRect().top<innerHeight*.4).length-1;document.querySelectorAll('nav a').forEach((a,j)=>a.classList.toggle('on',i===j))}
 onscroll=mark;mark()
 </script></html>
