@@ -32,6 +32,8 @@
 #scenario button:disabled{opacity:.4;cursor:default}
 .forecast{background:#053a40;color:white;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
 .forecast small{color:#c5dedf}
+#kimi-volume{width:100%;height:44px;padding:0 12px;border:1px solid #cfc7bf;border-radius:10px;background:white;font:inherit;font-size:16px}
+#forecast-percent{overflow-wrap:anywhere}
 #forecast-conversion{display:block;color:#daff00;font-weight:700;font-size:20px;overflow-wrap:anywhere}
 #forecast-exchange{display:block;margin-bottom:6px}
 #forecast-exchange:empty{display:none}
@@ -295,7 +297,7 @@ ${detail('Assinatura ou API?','A API cobra por uso. Abaixo de US$ 10 por mês, c
 const t=23857*30/34,coverage=(r,i)=>num(100*cap(r,i)/t,2)+'%', bi=x=>num(x/1000,2)+' bi'
 const currentPlans=[
   {name:'Z.ai',count:3,totalBRL:1100,model:G,reference:'cota Max',volume:cache=>zcap(zaiMax[2],cache)},
-  {name:'Kimi',count:1,totalBRL:1200,model:K,reference:'cota Pro estimada',volume:kimiCapacity},
+  {name:'Kimi',count:1,totalBRL:1200,model:K,reference:'capacidade ajustável'},
 ]
 const reais=value=>'R$ '+num(value)
 const currentCost=currentPlans.reduce((total,plan)=>total+plan.totalBRL,0)
@@ -350,7 +352,10 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
         </div>
       </div>`).join('')}
     </div>
-    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Para estimar a cobertura, o simulador usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e uma estimativa do Kimi Pro chinês. O simulador divide o gasto total da Z.ai igualmente entre os três planos ao ajustar a quantidade.')}
+    <label class="split-label" id="kimi-field">Capacidade mensal por conta Kimi (milhões de tokens)
+      <input type="number" min="0" step="any" inputmode="decimal" id="kimi-volume" placeholder="Se souber, informe a cota">
+    </label>
+    ${detail('Premissas da simulação','Com cache, a projeção considera 90% da entrada reaproveitada. Sem cache, toda a entrada usa a tarifa cheia. Em ambos os casos, 1% do volume é saída e as tarifas são fora do pico. A divisão dos modelos afeta só o OpenCode. A capacidade soma cotas individuais e pode variar com os limites de 5 horas e semanais. Para estimar a cobertura, o simulador usa como referência o GLM Coding Max (140 mil créditos semanais por plano) e a capacidade mensal informada para a Kimi. Essa capacidade já deve considerar o uso de cache e permanece fixa ao alternar o cache. O simulador divide o gasto total da Z.ai igualmente entre os três planos ao ajustar a quantidade.')}
   </div>
   <div class="forecast">
     <label class="toggle-line"><span><b>Considerar cache</b><small id="cache-label"></small></span><input type="checkbox" role="switch" id="cache-switch" checked></label>
@@ -360,7 +365,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
       <small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small>
     </div>
     <div>
-      <div class="result-line">Cobertura mensal<b id="forecast-percent"></b></div>
+      <div class="result-line"><span id="coverage-label">Cobertura mensal</span><b id="forecast-percent"></b></div>
       <div id="forecast-bar"><div></div></div>
       <small id="forecast-gap"></small>
     </div>
@@ -401,14 +406,23 @@ function updateScenario(){
   scenario.querySelector('#split-value').textContent=num(fraction*100,1)+'%'
   scenario.querySelector('#cache-label').textContent=cache?'90% da entrada reaproveitada':'Toda a entrada a preço cheio'
   let costBRL=0, costUSD=0, volume=0
+  let pendingKimi=0
+  const kimiVolume=scenario.querySelector('#kimi-volume').valueAsNumber
+  scenario.querySelector('#kimi-field').hidden=true
   simulatorPlans.forEach(({price,openCode,volume:fixedVolume},index)=>{
     const count=counts[index]
     steppers[index].querySelector('output').value=count
     steppers[index].querySelector('[data-change="-1"]').disabled=count===0
     if(!count) return
-    if(fixedVolume){
+    if(openCode==null){
       costBRL+=price*count
-      volume+=fixedVolume(cache)*count
+      if(fixedVolume){
+        volume+=fixedVolume(cache)*count
+      }else{
+        scenario.querySelector('#kimi-field').hidden=false
+        if(kimiVolume>0) volume+=kimiVolume*count
+        else pendingKimi=count
+      }
       return
     }
     costUSD+=price*count
@@ -426,9 +440,18 @@ function updateScenario(){
   scenario.querySelector('#forecast-conversion').textContent=costUSD?prefix+brlAmount(converted):''
   scenario.querySelector('#forecast-exchange').textContent=costUSD
     ?'US$ 1 = R$ '+num(exchange.rate,4)+' · '+exchange.date.split('-').reverse().join('/'):''
-  scenario.querySelector('#forecast-percent').textContent=num(percent,percent<1&&percent>0?2:1)+'%'
+  scenario.querySelector('#coverage-label').textContent=pendingKimi?'Cobertura sem Kimi':'Cobertura mensal'
+  scenario.querySelector('#forecast-percent').textContent=pendingKimi && !volume?'A calcular':num(percent,percent<1&&percent>0?2:1)+'%'
   scenario.querySelector('#forecast-bar div').style.width=Math.min(100,percent)+'%'
-  scenario.querySelector('#forecast-gap').textContent=!volume?'Use + para adicionar uma assinatura.':
+  const gap=scenario.querySelector('#forecast-gap')
+  if(pendingKimi){
+    const required=Math.ceil(Math.max(0,t-volume)*10/pendingKimi)/10
+    gap.textContent=required
+      ? 'Para cobrir o mês, cada conta Kimi precisa entregar '+num(required,1)+' milhões de tokens. O custo já inclui a Kimi.'
+      : 'A capacidade estimada já cobre o mês antes de somar a Kimi.'
+    return
+  }
+  gap.textContent=!volume?'Use + para adicionar uma assinatura.':
     (volume>=t?'Sobra estimada de ':'Faltam ')+formatVolume(Math.abs(t-volume))+' tokens'
 }
 scenario.addEventListener('input',updateScenario)
