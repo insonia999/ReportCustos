@@ -353,7 +353,7 @@ const simulatorPlans=[
   ...currentPlans,
 ]
 const modelOptions=rates.map(([name],i)=>'<option value="'+i+'">'+name+'</option>').join('')
-add('simulacao','Quantos % do trabalho da equipe cabem numa assinatura?',`
+add('simulacao','Quanto do consumo mensal de tokens cabe em cada plano?',`
 <p>O histórico do pool indica cerca de <b>${bi(t)} de tokens em 30 dias</b>. Cada coluna simula o uso exclusivo de um modelo.</p>
 ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2,3].map(j=>'<b>'+coverage(rates[j],i)+'</b>')]))}
 <div id="scenario">
@@ -397,13 +397,13 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
       <small>Gasto atual de referência ≈ ${reais(currentCost)}/mês</small>
     </div>
     <div>
-      <div class="result-line">Cobertura estimada<b id="forecast-percent"></b></div>
+      <div class="result-line">Cobertura em tokens<b id="forecast-percent"></b></div>
       <div id="forecast-bar"><div></div></div>
       <small id="forecast-gap"></small>
       <small id="forecast-baseline"></small>
     </div>
-    <div class="result-line">Demanda estimada<b>${bi(t)}</b></div>
-    <small class="forecast-note"><b>A cobertura estima só o volume de tokens.</b> Com 90% da entrada em cache, 5 contas Go podem cobrir o mês usando apenas o DeepSeek V4.1 Flash. Se a equipe usar outros modelos para planejar e revisar, essas contas podem ser insuficientes.</small>
+    <div class="result-line">Uso mensal estimado<b>${bi(t)} de tokens</b></div>
+    <small class="forecast-note"><b>Cinco contas Go só com DeepSeek Flash são insuficientes para o trabalho da equipe.</b> Mesmo que a estimativa alcance 100% do volume de tokens, a equipe ainda precisa de outros modelos para planejar e revisar o código.</small>
   </div>
 </div>
 <h3>Planos para priorizar qualidade</h3>
@@ -463,7 +463,7 @@ function updateScenario(){
     else costUSD+=price*count
     const capacity=count*(fixedVolume?fixedVolume(cache):mix.capacity)
     if(extrapolated) projectedKimi+=capacity
-    share.textContent=formatVolume(capacity)+' de tokens · '+pct(100*capacity/t)+' da demanda'
+    share.textContent=formatVolume(capacity)+' de tokens · '+pct(100*capacity/t)+' do volume mensal'
     volume+=capacity
   })
   const percent=100*volume/t
@@ -481,7 +481,7 @@ function updateScenario(){
     volume>=t?'Sobra de '+pct(percent-100)+' · '+formatVolume(volume-t)+' tokens':
     'Faltam '+formatVolume(t-volume)+' tokens'
   scenario.querySelector('#forecast-baseline').textContent=projectedKimi?
-    'Sem a projeção da Kimi · '+pct(100*(volume-projectedKimi)/t)+' da demanda':''
+    'Sem a projeção da Kimi · '+pct(100*(volume-projectedKimi)/t)+' do volume mensal de tokens':''
 }
 scenario.addEventListener('input',updateScenario)
 scenario.addEventListener('click',event=>{
