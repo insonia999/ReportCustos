@@ -41,6 +41,7 @@
 #scenario button:disabled{opacity:.4;cursor:default}
 .forecast{background:#053a40;color:white;display:flex;flex-direction:column;justify-content:flex-start;gap:18px}
 .forecast small{color:#c5dedf}
+.forecast-note{border-top:1px solid #ffffff38;padding-top:14px;font-size:14px;line-height:1.45}
 #forecast-conversion{display:block;color:#daff00;font-weight:700;font-size:20px;overflow-wrap:anywhere}
 #forecast-exchange{display:block;margin-bottom:6px}
 #forecast-exchange:empty{display:none}
@@ -402,6 +403,7 @@ ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2
       <small id="forecast-baseline"></small>
     </div>
     <div class="result-line">Demanda estimada<b>${bi(t)}</b></div>
+    <small class="forecast-note"><b>A cobertura estima só o volume de tokens.</b> Com 90% da entrada em cache, 5 contas Go podem cobrir o mês usando apenas o DeepSeek V4.1 Flash. Se a equipe usar outros modelos para planejar e revisar, essas contas podem ser insuficientes.</small>
   </div>
 </div>
 <h3>Planos para priorizar qualidade</h3>
