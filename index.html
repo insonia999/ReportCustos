@@ -358,7 +358,7 @@ add('simulacao','Quanto do consumo mensal de tokens cabe em cada plano?',`
 ${table(['OpenCode','US$/mês',D,M,K,G,F],plans.map((x,i)=>[x,fee[i],...[0,5,1,2,3].map(j=>'<b>'+coverage(rates[j],i)+'</b>')]))}
 <div id="scenario">
   <div class="controls">
-    <h3>Simulador de assinaturas</h3>
+    <h3>Simulador de tokens</h3>
     <div class="models">
       <label>Modelo principal no OpenCode<select id="primary-model">${modelOptions}</select></label>
       <label>Segundo modelo no OpenCode<select id="secondary-model"><option value="">Nenhum</option>${modelOptions}</select></label>
@@ -475,11 +475,8 @@ function updateScenario(){
   scenario.querySelector('#forecast-exchange').textContent=costUSD
     ?'US$ 1 = R$ '+num(exchange.rate,4)+' · '+exchange.date.split('-').reverse().join('/'):''
   const covered=Math.min(100,percent)
-  scenario.querySelector('#forecast-percent').textContent=covered<100 && covered>=99.95?'< 100%':pct(covered)
+  scenario.querySelector('#forecast-percent').textContent=pct(percent)
   scenario.querySelector('#forecast-bar div').style.width=covered+'%'
-  scenario.querySelector('#forecast-gap').textContent=!volume?'Use + para adicionar uma assinatura.':
-    volume>=t?'Sobra de '+pct(percent-100)+' · '+formatVolume(volume-t)+' tokens':
-    'Faltam '+formatVolume(t-volume)+' tokens'
   scenario.querySelector('#forecast-baseline').textContent=projectedKimi?
     'Sem a projeção da Kimi · '+pct(100*(volume-projectedKimi)/t)+' do volume mensal de tokens':''
 }
